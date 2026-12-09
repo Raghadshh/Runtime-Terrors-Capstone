@@ -5,15 +5,15 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        cream: "#FFF9F0",
+        cream: "rgb(var(--theme-cream, 255 249 240) / <alpha-value>)",
         ink: "#294A60",
-        leaf: "#65A878",
-        forest: "#173F30",
-        sage: "#A9C5A9",
+        leaf: "rgb(var(--theme-leaf, 101 168 120) / <alpha-value>)",
+        forest: "rgb(var(--theme-forest, 23 63 48) / <alpha-value>)",
+        sage: "rgb(var(--theme-sage, 169 197 169) / <alpha-value>)",
         muted: "#536B73",
         mist: "#557186",
         placeholder: "#718897",
-        sprout: "#2C7A4B",
+        sprout: "rgb(var(--theme-sprout, 44 122 75) / <alpha-value>)",
       },
       fontFamily: {
         display: ["Nunito_800ExtraBold"],

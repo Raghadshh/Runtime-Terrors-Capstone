@@ -7,14 +7,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Button } from "@/components/button";
 import { useRemind } from "@/lib/dashboard";
-import type { ThemeId } from "@/lib/types";
-
-const screenThemes: Record<ThemeId, string> = {
-  cream: "bg-[#FFF9F0]",
-  sky: "bg-[#F3F8FC]",
-  blush: "bg-[#FFF6F2]",
-  sage: "bg-[#F4F7F2]",
-};
+import { useAppTheme } from "../../features/themes/ThemeProvider";
 
 interface ScreenProps {
   children: ReactNode;
@@ -27,8 +20,8 @@ interface ScreenProps {
 }
 
 export function Screen({ children, footer, bottomContent, bottomBar, scroll = true, contentPadding = 28 }: ScreenProps) {
-  const { session, syncNote } = useRemind();
-  const background = screenThemes[session?.theme ?? "cream"];
+  const { syncNote } = useRemind();
+  const { palette } = useAppTheme();
   const body = scroll ? (
     <ScrollView
       className="flex-1"
@@ -46,7 +39,7 @@ export function Screen({ children, footer, bottomContent, bottomBar, scroll = tr
     </View>
   );
   return (
-    <SafeAreaView edges={bottomBar ? ["top", "left", "right"] : ["top", "left", "right", "bottom"]} className={`flex-1 ${background}`}>
+    <SafeAreaView edges={bottomBar ? ["top", "left", "right"] : ["top", "left", "right", "bottom"]} className="flex-1" style={{ backgroundColor: palette.background }}>
       {body}
       {bottomContent}
       {footer ? <View className={`gap-3 px-7 ${bottomBar ? "pb-3" : "pb-6"}`}>{footer}</View> : null}

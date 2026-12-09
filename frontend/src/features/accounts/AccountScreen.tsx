@@ -9,6 +9,7 @@ import {
   View,
 } from 'react-native';
 
+import { useAppTheme } from '../themes/ThemeProvider';
 import { colors, fonts } from './theme';
 
 type ButtonProps = {
@@ -19,6 +20,7 @@ type ButtonProps = {
 };
 
 export function AccountButton({ label, onPress, kind = 'primary', disabled = false }: ButtonProps) {
+  const { palette } = useAppTheme();
   const secondary = kind === 'secondary';
   const [pressed, setPressed] = useState(false);
   return (
@@ -32,11 +34,11 @@ export function AccountButton({ label, onPress, kind = 'primary', disabled = fal
       onPressOut={() => setPressed(false)}
       style={[
         styles.button,
-        secondary ? styles.secondaryButton : styles.primaryButton,
+        secondary ? [styles.secondaryButton, { backgroundColor: palette.background, borderColor: palette.border }] : [styles.primaryButton, { backgroundColor: palette.accent }],
         (pressed || disabled) && styles.pressed,
       ]}
     >
-      <Text style={[styles.buttonText, secondary ? styles.secondaryText : styles.primaryText]}>
+      <Text style={[styles.buttonText, secondary ? styles.secondaryText : [styles.primaryText, { color: palette.accentText }]]}>
         {label}
       </Text>
     </Pressable>
@@ -54,10 +56,11 @@ type ScreenProps = {
 };
 
 export function AccountScreen({ subtitle, children, primary, secondary, footer, onFooterPress, notice }: ScreenProps) {
+  const { palette } = useAppTheme();
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      style={styles.page}
+      style={[styles.page, { backgroundColor: palette.background }]}
     >
       <ScrollView
         contentContainerStyle={styles.content}
@@ -65,7 +68,7 @@ export function AccountScreen({ subtitle, children, primary, secondary, footer, 
       >
         <View style={styles.brand}>
           <Text style={styles.logo}>
-            Remind<Text style={styles.logoGreen}>ME</Text>
+            Remind<Text style={[styles.logoGreen, { color: palette.accent }]}>ME</Text>
           </Text>
           <Text style={styles.subtitle}>{subtitle}</Text>
         </View>

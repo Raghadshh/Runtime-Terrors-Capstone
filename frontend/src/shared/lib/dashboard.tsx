@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
+import { useAppTheme } from '../../features/themes/ThemeProvider';
 import { usePoints } from '../../features/points/usePoints';
 
 import { useAccounts } from '../../features/accounts/AccountsContext';
@@ -40,6 +41,7 @@ const DashboardContext = createContext<DashboardState | null>(null);
 // Both dashboards use the account and child profiles already saved in Supabase.
 export function DashboardProvider({ children }: { children: ReactNode }) {
   const accounts = useAccounts();
+  const { themeId } = useAppTheme();
   const taskState = useTasks(); // F1
   const routineState = useRoutines();
   const [selection, setSelection] = useState<{ userId: string; childId: string } | null>(null);
@@ -156,7 +158,7 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
 
   const user: User | null = accounts.userId && accounts.role ? {
     id: accounts.userId, email: '', name: accounts.fullName, preferredName: accounts.preferredName,
-    accountType: accounts.role, points: pointState.balance, gardenPoints: totalPoints, xp: totalPoints * 2, energy: 'normal', theme: 'cream',
+    accountType: accounts.role, points: pointState.balance, gardenPoints: totalPoints, xp: totalPoints * 2, energy: 'normal', theme: themeId,
     notifications: true, textSize: 'comfortable', weeklyActivity: [],
   } : null;
 

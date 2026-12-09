@@ -5,6 +5,7 @@ import { useDashboardNavigation } from "@/lib/dashboardNavigation";
 import { Pressable, Text, View } from "react-native";
 import { SvgXml } from "react-native-svg";
 import { dashboardArt } from "@assets/illustration";
+import { useAppTheme } from "../themes/ThemeProvider";
 import { Pip } from "@/components/pip";
 
 import { Card } from "@/components/card";
@@ -16,6 +17,7 @@ import { useMine } from "@/lib/dashboard";
 
 export default function ChildDashboardScreen() {
   const router = useDashboardNavigation();
+  const { palette } = useAppTheme();
   const { child, tasks, routines, user, rewards } = useMine();
   const open = tasks.filter((task) => !task.completed);
   const done = tasks.filter((task) => task.completed).length;
@@ -30,24 +32,21 @@ export default function ChildDashboardScreen() {
       <Header title="Today" />
       <Text className="mt-2 font-strong text-[24px] text-ink">Good morning, {name}!</Text>
       <Text className="font-body text-[14px] text-mist">You have {open.length} small wins waiting.</Text>
-      <View className="mt-4 overflow-hidden rounded-[20px] p-4" style={{ backgroundColor: "#DDECF4", minHeight: 250 }}>
-        <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ position: "absolute", bottom: 0, left: 0, right: 0 }}>
-          <SvgXml xml={dashboardArt.bighill} width="100%" height={91} preserveAspectRatio="none" />
+      <View className="mt-3" style={{ height: 182 }}>
+        <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+          style={{ position: "absolute", bottom: 0, left: 0, right: 0 }}>
+          <SvgXml xml={dashboardArt.bighill.replace(/#[A-Fa-f0-9]{6}/g, palette.soft)} width="100%" height={64} preserveAspectRatio="none" />
         </View>
-        <View pointerEvents="none" style={{ position: "absolute", top: 0, left: 14 }}><SvgXml xml={dashboardArt.cloud} /></View>
-        <View style={{ width: "57%" }}>
+        <View style={{ position: "absolute", top: 38, left: 12, width: "54%" }}>
           <Text className="font-strong text-[15px] text-ink">Today’s progress</Text>
           <Text className="font-display text-[28px] text-ink">{done} of {tasks.length}</Text>
-          <Text className="mb-2 font-body text-[13px] text-mist">tasks finished</Text>
-          <ProgressBar percent={tasks.length === 0 ? 0 : Math.round((done / tasks.length) * 100)} />
+          <Text className="font-body text-[13px] text-mist">tasks finished</Text>
         </View>
-        <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ position: "absolute", bottom: 60, right: 17 }}><Pip variant="home" /></View>
-        <View className="mt-5 self-start rounded-[16px] bg-white px-3 py-2">
-          <Text className="text-center font-strong text-[12px] text-ink">One small step</Text>
-          <Text className="text-center font-strong text-[12px] text-ink">at a time!</Text>
+        <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+          style={{ position: "absolute", bottom: 14, right: 10 }}><Pip variant="home" height={163} /></View>
+        <View style={{ position: "absolute", bottom: 22, left: 12, width: "48%" }}>
+          <ProgressBar trackColor="#FFFFFF" percent={tasks.length === 0 ? 0 : Math.round((done / tasks.length) * 100)} />
         </View>
-        <View pointerEvents="none" style={{ position: "absolute", bottom: 8, left: 12 }}><SvgXml xml={dashboardArt.leaf} /></View>
-        <View pointerEvents="none" style={{ position: "absolute", bottom: 8, right: 12 }}><SvgXml xml={dashboardArt.leaf2} /></View>
       </View>
       <Text className="mb-2 mt-4 font-strong text-[16px] text-ink">Up next</Text>
       {open.slice(0, 2).map((task) => (
