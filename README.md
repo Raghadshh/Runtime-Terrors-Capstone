@@ -34,12 +34,20 @@ We set up the repository, Expo app, branch workflow, initial documentation, and 
 - **F7 / F14 — Just Start Mode & Timer (Jeel):** Added short timed sessions to help users get started. (R12)
 - **F9 — Task Breakdown (Nabila):** Added smaller task steps and checklists. (R11)
 
-### Sprint 3 — In progress
+### Sprint 3 — Done
 
 - **F4 — Points & Custom Rewards (Raghad):** Set task/routine points, keep a saved balance for each profile, and redeem rewards using points. Custom reward creation and assignment build on Nabila's work. (R23–R25)
 - **F5 — Habit/Progress Tracker (Jeel):** Show completion history, cumulative progress, and flexible consistency. (R19, R20)
 - **F10 — Rewards work (Nabila):** Create, edit, delete, and assign custom rewards with point costs. XP/levels/achievements remain a separate requirement. (R24)
 - **F18 — Completion Feedback (Salena):** Completion feedback, photo submission and parent review, encouragement, and child dashboard updates. (R33–R35, R37)
+
+### Sprint 3.5 — In progress (winter break)
+
+- **Enhanced Themes (Raghad):** Four themes with matching mascots and colours, saved theme choices, and the Profile & Settings layout.
+- **Parent Dashboard Protection (Raghad):** Require a password when returning from a child dashboard to the parent side. Planned after exams.
+- **Help & Support / Notifications (Nabila):** Add the help/support and notification settings screens.
+- **Energy Mode (Jeel):** Let users choose their energy level and adjust the task view. (R21, R22)
+- **Accessibility (Salena):** Add accessibility preferences from Screen 32A.
 
 ## How the app is organized
 
@@ -50,6 +58,7 @@ The mobile app connects directly to Supabase for authentication and database acc
 - `frontend/src/features/tasks/`: Task screens, repeat rules, saving tasks, and reminder scheduling.
 - `frontend/src/features/timer/`: The shared countdown timer logic and controls.
 - `frontend/src/features/routines/`: Routine screens, validation, Supabase calls, and shared routine state.
+- `frontend/src/features/themes/`: Theme selection, saved preferences, colours, and mascot choices.
 - `frontend/src/features/points/`: Saved point balances, redemption calls, and reward confirmation.
 - `frontend/src/features/child-dashboard/`: Parent, independent, and child dashboard layouts.
 - `frontend/src/shared/components/`: Reusable buttons, cards, navigation, progress bars, and screen layouts.

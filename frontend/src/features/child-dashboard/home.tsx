@@ -9,6 +9,7 @@ import { dashboardArt } from "@assets/illustration";
 
 import { Card } from "@/components/card";
 import { CheckIcon } from "@/components/icons";
+import { useAppTheme } from "../themes/ThemeProvider";
 import { Pip } from "@/components/pip";
 import { ProgressBar, ProgressRing } from "@/components/progress";
 import { Screen } from "@/components/screen";
@@ -27,6 +28,7 @@ export default function HomeScreen({ bottomBar }: { bottomBar?: ReactNode }) {
 
 function ParentHome({ bottomBar }: { bottomBar?: ReactNode }) {
   const router = useDashboardNavigation();
+  const { palette, themeId } = useAppTheme();
   const { user, child, tasks, routines, rewards } = useMine();
   const today = tasks.filter((task) => isToday(task));
   const done = today.filter((task) => task.completed).length;
@@ -64,8 +66,8 @@ function ParentHome({ bottomBar }: { bottomBar?: ReactNode }) {
         <Text className="font-strong text-[18px] text-mist">⌄</Text>
       </Card>
 
-      <View className="mt-4 overflow-hidden rounded-[20px] p-4" style={{ backgroundColor: "#DDECF4" }}>
-        <View pointerEvents="none" style={{ position: "absolute", bottom: 0, left: 0 }}><SvgXml xml={dashboardArt.smallhill} /></View>
+      <View className="mt-4 overflow-hidden rounded-[20px] p-4" style={{ backgroundColor: themeId === "cream" ? "#DDECF4" : palette.soft }}>
+        <View pointerEvents="none" style={{ position: "absolute", bottom: 0, left: 0 }}><SvgXml xml={themeId === "cream" ? dashboardArt.smallhill : dashboardArt.smallhill.replace(/#[A-Fa-f0-9]{6}/g, palette.soft)} /></View>
         <View className="flex-row items-start justify-between">
           <View className="flex-1 pr-3">
             <Text className="font-strong text-[16px] text-ink">TODAY'S PROGRESS</Text>
@@ -97,7 +99,7 @@ function ParentHome({ bottomBar }: { bottomBar?: ReactNode }) {
       </Card>
 
       <View className="mt-4 flex-row gap-3">
-        <Pressable accessibilityRole="button" onPress={() => router.push("/routines")} className="flex-1 rounded-[20px] p-4" style={{ backgroundColor: "#DDECF4" }}>
+        <Pressable accessibilityRole="button" onPress={() => router.push("/routines")} className="flex-1 rounded-[20px] p-4" style={{ backgroundColor: themeId === "cream" ? "#DDECF4" : palette.soft }}>
           <Text className="font-strong text-[15px] text-ink">Routines</Text>
           <Text className="mt-1 font-body text-[12px] text-ink">
             {routineTotal === 0 ? "None yet" : `${routineDone} of ${routineTotal} complete`}
@@ -124,6 +126,7 @@ function ParentHome({ bottomBar }: { bottomBar?: ReactNode }) {
 
 function IndependentHome({ bottomBar }: { bottomBar?: ReactNode }) {
   const router = useDashboardNavigation();
+  const { palette, themeId } = useAppTheme();
   const { user, tasks, routines } = useMine();
   const today = tasks.filter((task) => isToday(task));
   const done = today.filter((task) => task.completed).length;
@@ -147,8 +150,8 @@ function IndependentHome({ bottomBar }: { bottomBar?: ReactNode }) {
         </View>
       </View>
 
-      <View className="mt-5 overflow-hidden rounded-[20px] p-4" style={{ backgroundColor: "#DDECF4", minHeight: 250 }}>
-        <View pointerEvents="none" style={{ position: "absolute", bottom: 0, left: 0 }}><SvgXml xml={dashboardArt.bighill} /></View>
+      <View className="mt-5 overflow-hidden rounded-[20px] p-4" style={{ backgroundColor: themeId === "cream" ? "#DDECF4" : palette.soft, minHeight: 250 }}>
+        <View pointerEvents="none" style={{ position: "absolute", bottom: 0, left: 0 }}><SvgXml xml={themeId === "cream" ? dashboardArt.bighill : dashboardArt.bighill.replace(/#[A-Fa-f0-9]{6}/g, palette.soft)} /></View>
         <View pointerEvents="none" style={{ position: "absolute", top: 0, left: 16 }}><SvgXml xml={dashboardArt.cloud} /></View>
         <View style={{ width: "58%" }}>
           <Text className="font-strong text-[20px] text-ink">Today</Text>

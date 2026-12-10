@@ -2,11 +2,13 @@
  * Horizontal progress bar and circular percent ring. Widths are fixed Tailwind classes so the fill can be themed.
  */
 import { Text, View } from "react-native";
+import { useAppTheme } from "../../features/themes/ThemeProvider";
 import Svg, { Circle } from "react-native-svg";
 
 interface ProgressBarProps {
   percent: number;
   fillClassName?: string;
+  trackColor?: string;
 }
 
 const widthClasses: Record<number, string> = {
@@ -38,15 +40,17 @@ function widthClass(percent: number): string {
   return widthClasses[stepped] ?? "w-0";
 }
 
-export function ProgressBar({ percent, fillClassName = "bg-leaf" }: ProgressBarProps) {
+export function ProgressBar({ percent, fillClassName = "bg-leaf", trackColor }: ProgressBarProps) {
+  const { palette } = useAppTheme();
   return (
-    <View className="h-3 w-full overflow-hidden rounded-full bg-[#E6F0E4]">
+    <View className="h-3 w-full overflow-hidden rounded-full" style={{ backgroundColor: trackColor ?? palette.soft }}>
       <View className={`h-3 rounded-full ${fillClassName} ${widthClass(percent)}`} />
     </View>
   );
 }
 
 export function ProgressRing({ percent }: { percent: number }) {
+  const { palette } = useAppTheme();
   const size = 84;
   const stroke = 8;
   const radius = (size - stroke) / 2;
@@ -56,12 +60,12 @@ export function ProgressRing({ percent }: { percent: number }) {
   return (
     <View className="h-[84px] w-[84px] items-center justify-center">
       <Svg width={size} height={size}>
-        <Circle cx={size / 2} cy={size / 2} r={radius} stroke="#E4EFE4" strokeWidth={stroke} fill="none" />
+        <Circle cx={size / 2} cy={size / 2} r={radius} stroke={palette.soft} strokeWidth={stroke} fill="none" />
         <Circle
           cx={size / 2}
           cy={size / 2}
           r={radius}
-          stroke="#65A878"
+          stroke={palette.accent}
           strokeWidth={stroke}
           fill="none"
           strokeDasharray={`${circumference} ${circumference}`}

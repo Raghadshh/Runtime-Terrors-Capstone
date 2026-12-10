@@ -49,6 +49,8 @@ function RoleCard({ title, description, selected, onPress }: { title: string; de
 
 function AdultProfileScreen({ independent }: { independent: boolean }) {
   const { fullName, preferredName, saveAdultProfile, signOut } = useAccounts();
+  const { edit } = useLocalSearchParams<{ edit?: string }>();
+  const editing = edit === '1';
   const [name, setName] = useState(fullName);
   const [nickname, setNickname] = useState(preferredName);
   const [error, setError] = useState('');
@@ -68,7 +70,7 @@ function AdultProfileScreen({ independent }: { independent: boolean }) {
     setBusy(true);
     try {
       await saveAdultProfile(name, nickname);
-      router.replace('/home');
+      router.replace(editing ? '/profile' : '/home');
     } catch (saveError) {
       setError(saveError instanceof Error ? saveError.message : 'Could not save your profile.');
     } finally {
@@ -83,16 +85,16 @@ function AdultProfileScreen({ independent }: { independent: boolean }) {
 
   return (
     <AccountScreen
-      subtitle={independent ? 'Set up your own profile' : 'Set up your parent profile'}
+      subtitle={editing ? 'Manage profile' : independent ? 'Set up your own profile' : 'Set up your parent profile'}
       footer="You can edit your profile later."
-      primary={{ label: 'Save & Continue', onPress: save }}
-      secondary={{ label: independent && fullName ? 'Log Out' : 'Back', onPress: independent && fullName ? logOut : () => router.back() }}
+      primary={{ label: busy ? 'Saving…' : editing ? 'Save Changes' : 'Save & Continue', onPress: save, disabled: busy }}
+      secondary={{ label: editing ? 'Cancel' : independent && fullName ? 'Log Out' : 'Back', onPress: editing ? () => router.back() : independent && fullName ? logOut : () => router.back() }}
       notice={error === 'Profile saved.' ? error : undefined}
     >
       <FormField label="Your name" placeholder="Enter your full name" value={name} onChangeText={(value) => { setName(value); setError(''); }} autoComplete="name" error={error === 'Profile saved.' ? undefined : error} />
       <FormField label="What should we call you? (optional)" placeholder="Enter your preferred name" value={nickname} onChangeText={setNickname} />
-      {!independent && fullName ? <AccountButton label="Manage Child Profiles" kind="secondary" onPress={() => router.push('/children')} /> : null}
-      {!independent && fullName ? <Pressable accessibilityRole="button" onPress={logOut}><Text style={styles.logoutText}>Log Out</Text></Pressable> : null}
+      {!editing && !independent && fullName ? <AccountButton label="Manage Child Profiles" kind="secondary" onPress={() => router.push('/children')} /> : null}
+      {!editing && !independent && fullName ? <Pressable accessibilityRole="button" onPress={logOut}><Text style={styles.logoutText}>Log Out</Text></Pressable> : null}
     </AccountScreen>
   );
 }

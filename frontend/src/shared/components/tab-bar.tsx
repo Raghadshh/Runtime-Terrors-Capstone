@@ -2,6 +2,7 @@
  * Bottom navigation for the five dashboard tabs, and the active tab uses sprout green.
  */
 import { Pressable, Text, View } from "react-native";
+import { useAppTheme } from "../../features/themes/ThemeProvider";
 import { useRouter } from "expo-router";
 
 import { HomeIcon, ProgressIcon, ProfileIcon, RoutinesIcon, TasksIcon } from "@/components/icons";
@@ -25,13 +26,14 @@ const tabs = [
 ] as const;
 
 export function RemindTabBar({ state, navigation }: TabBarProps) {
+  const { palette } = useAppTheme();
   const activeName = state.routes[state.index]?.name ?? "home";
   const activeRoot = activeName.split("/")[0] ?? activeName;
   return (
     <View className="flex-row border-t border-[#E4EFE4] bg-white px-2 pb-3 pt-2">
       {tabs.map((tab) => {
         const active = activeRoot === tab.name;
-        const color = active ? "#2C7A4B" : "#294A60";
+        const color = active ? palette.strong : "#294A60";
         return (
           <Pressable
             key={tab.name}

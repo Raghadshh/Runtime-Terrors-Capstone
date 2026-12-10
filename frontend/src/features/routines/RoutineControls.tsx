@@ -1,5 +1,6 @@
 import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
 import type { ReactNode } from 'react';
+import { useAppTheme } from '../themes/ThemeProvider';
 import { colors, fonts } from '../accounts/theme';
 import { CheckIcon } from '@/components/icons';
 
@@ -14,23 +15,26 @@ export function RoutineField({ label, ...props }: TextInputProps & { label: stri
 export function RoutineAction({ label, onPress, disabled, secondary, danger, tint }: {
   label: string; onPress: () => void; disabled?: boolean; secondary?: boolean; danger?: boolean; tint?: string;
 }) {
+  const { palette } = useAppTheme();
   return <Pressable accessibilityRole="button" disabled={disabled} onPress={onPress}
-    style={[routineStyles.action, secondary ? routineStyles.secondary : null,
+    style={[routineStyles.action, { backgroundColor: palette.accent }, secondary ? routineStyles.secondary : null,
       tint ? { backgroundColor: tint } : null, danger ? { borderColor: '#A23535' } : null, disabled ? { opacity: 0.5 } : null]}>
     <Text style={[routineStyles.actionText, secondary ? { color: colors.ink } : null, danger ? { color: '#A23535' } : null]}>{label}</Text>
   </Pressable>;
 }
 export function RoundCheck({ checked }: { checked: boolean }) {
-  return <View style={[routineStyles.check, checked ? { backgroundColor: colors.green, borderColor: colors.green } : null]}>
+  const { palette } = useAppTheme();
+  return <View style={[routineStyles.check, checked ? { backgroundColor: palette.accent, borderColor: palette.accent } : null]}>
     {checked ? <CheckIcon color="white" /> : null}
   </View>;
 }
 export function RoutineModal({ visible, onClose, children, title }: {
   visible: boolean; onClose: () => void; children: ReactNode; title: string;
 }) {
+  const { palette } = useAppTheme();
   return <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
     <View style={routineStyles.backdrop}>
-      <View style={routineStyles.modal}>
+      <View style={[routineStyles.modal, { backgroundColor: palette.background }]}>
         <ScrollView keyboardShouldPersistTaps="handled">
           <Text accessibilityRole="header" style={[routineStyles.heading, { marginBottom: 18 }]}>{title}</Text>
           {children}
