@@ -1,6 +1,8 @@
 import '../global.css';
 import { useFonts, Nunito_500Medium, Nunito_700Bold, Nunito_800ExtraBold } from '@expo-google-fonts/nunito';
 import { Stack } from 'expo-router';
+import { ParentAccessProvider, useParentAccess } from '../src/features/parent-access/ParentAccessProvider';
+import { ParentAccessGuard } from '../src/features/parent-access/ParentAccessGuard';
 import { DashboardProvider } from '../src/shared/lib/dashboard';
 import { ThemeProvider } from '../src/features/themes/ThemeProvider';
 import { AccountsProvider, useAccounts } from '../src/features/accounts/AccountsContext';
@@ -15,12 +17,18 @@ export default function RootLayout() {
   return (
     <AccountsProvider>
       <AccountTheme><TasksProvider>
-        <RoutinesProvider><DashboardProvider><ReminderSync /><Stack screenOptions={{ headerShown: false }} /></DashboardProvider></RoutinesProvider>
+        <RoutinesProvider><DashboardProvider><ReminderSync /><AppStack /></DashboardProvider></RoutinesProvider>
       </TasksProvider></AccountTheme>
     </AccountsProvider>
   );
 }
 function AccountTheme({ children }: { children: React.ReactNode }) {
   const { userId } = useAccounts();
-  return <ThemeProvider userId={userId}>{children}</ThemeProvider>;
+  return <ThemeProvider userId={userId}><ParentAccessProvider>{children}</ParentAccessProvider></ThemeProvider>;
+}
+
+function AppStack() {
+  const { locked } = useParentAccess();
+  return <Stack screenOptions={{ headerShown: false, gestureEnabled: !locked }}
+    screenLayout={({ children, route }) => <ParentAccessGuard routeName={route.name} params={route.params as Record<string, unknown> | undefined}>{children}</ParentAccessGuard>} />;
 }

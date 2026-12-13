@@ -29,7 +29,7 @@ export default function ChildDashboardScreen() {
   const name = child?.name || user?.preferredName || user?.name || "Friend";
   return (
     <Screen>
-      <Header title="Today" />
+      <Header title="Today" right="Parent view" onRight={() => router.push("/home")} />
       <Text className="mt-2 font-strong text-[24px] text-ink">Good morning, {name}!</Text>
       <Text className="font-body text-[14px] text-mist">You have {open.length} small wins waiting.</Text>
       <View className="mt-3" style={{ height: 182 }}>
