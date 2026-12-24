@@ -1,3 +1,4 @@
+import { AppText } from '@/components/app-text';
 /**
  * Parent progress overview (Figma screen 26) with the reward goal shortcut.
  * The encouragement composer from Figma screens 38 & 39 stays available from the header,
@@ -5,7 +6,7 @@
  */
 import { useState, type ReactNode } from "react";
 import { useRouter } from "expo-router";
-import { Alert, Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { Alert, Modal, Pressable, ScrollView, TextInput, View } from "react-native";
 import { Header } from "@/components/header";
 import { Button } from "@/components/button";
 import { Card } from "@/components/card";
@@ -84,8 +85,8 @@ export default function ChildProgressScreen({ bottomBar }: { bottomBar?: ReactNo
       {/* Selected child header card with a compact Change button. */}
       <View className="mb-4 flex-row items-center justify-between rounded-[16px] bg-white p-4 shadow-sm">
         <View>
-          <Text className="font-body text-[11px] text-mist">Selected child</Text>
-          <Text className="font-strong text-[18px] text-ink">{child?.name ?? "Alex"}</Text>
+          <AppText className="font-body text-[11px] text-mist">Selected child</AppText>
+          <AppText className="font-strong text-[18px] text-ink">{child?.name ?? "Alex"}</AppText>
         </View>
         <View className="w-[100px]">
           <Button label="Change" variant="secondary" onPress={() => router.push("/choose-child")} />
@@ -95,36 +96,36 @@ export default function ChildProgressScreen({ bottomBar }: { bottomBar?: ReactNo
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 24 }}>
         {/* F10: this week at a glance. */}
         <View className="mb-3 overflow-hidden rounded-[20px] px-5 py-5" style={{ backgroundColor: "#E5EFF6" }}>
-          <Text className="font-body text-[11px] tracking-[1.5px] text-ink">THIS WEEK</Text>
-          <Text className="mt-2 font-strong text-[20px] leading-[27px] text-ink">
+          <AppText className="font-body text-[11px] tracking-[1.5px] text-ink">THIS WEEK</AppText>
+          <AppText className="mt-2 font-strong text-[20px] leading-[27px] text-ink">
             You're building momentum {"\n"}{streak} day streak
-          </Text>
-          <Text className="mt-2 font-body text-[13px] text-ink">{taskSummary}</Text>
+          </AppText>
+          <AppText className="mt-2 font-body text-[13px] text-ink">{taskSummary}</AppText>
         </View>
 
         <View className="mb-3 flex-row gap-3">
           <View className="flex-1 rounded-[20px] bg-white p-4">
-            <Text className="font-body text-[12px] text-ink">Tasks today</Text>
-            <Text className="mt-2 font-strong text-[23px] text-ink">{completedTasksCount}/{totalTasksCount}</Text>
+            <AppText className="font-body text-[12px] text-ink">Tasks today</AppText>
+            <AppText className="mt-2 font-strong text-[23px] text-ink">{completedTasksCount}/{totalTasksCount}</AppText>
           </View>
           <View className="flex-1 rounded-[20px] bg-white p-4">
-            <Text className="font-body text-[12px] text-ink">Routines</Text>
-            <Text className="mt-2 font-strong text-[23px] text-ink">{completedRoutinesCount}/{routines.length}</Text>
-            <Text className="mt-1 font-body text-[11px] text-mist">{routineSummary}</Text>
+            <AppText className="font-body text-[12px] text-ink">Routines</AppText>
+            <AppText className="mt-2 font-strong text-[23px] text-ink">{completedRoutinesCount}/{routines.length}</AppText>
+            <AppText className="mt-1 font-body text-[11px] text-mist">{routineSummary}</AppText>
           </View>
         </View>
 
         {/* F5 (R19, R20): consistency, this week, all-time totals, weekly activity, recently completed. */}
         <ProgressOverview ownerId={child?.id ?? null} />
 
-        <Text className="mb-2 font-strong text-[14px] text-ink">Recent progress</Text>
+        <AppText className="mb-2 font-strong text-[14px] text-ink">Recent progress</AppText>
         <View className="mb-3 flex-row items-center rounded-[20px] px-4 py-3" style={{ backgroundColor: "#EAF2E6" }}>
           <View className="mr-3 h-9 w-9 items-center justify-center rounded-full bg-white">
             <CheckIcon size={16} />
           </View>
           <View className="flex-1">
-            <Text className="font-strong text-[14px] text-ink">{recentTitle}</Text>
-            <Text className="mt-1 font-body text-[11px] text-mist">{recentTime}</Text>
+            <AppText className="font-strong text-[14px] text-ink">{recentTitle}</AppText>
+            <AppText className="mt-1 font-body text-[11px] text-mist">{recentTime}</AppText>
           </View>
         </View>
 
@@ -133,20 +134,20 @@ export default function ChildProgressScreen({ bottomBar }: { bottomBar?: ReactNo
           <View className="flex-row items-center">
             <StarIcon size={22} />
             <View className="ml-3 flex-1">
-              <Text className="font-strong text-[14px] text-ink">
+              <AppText className="font-strong text-[14px] text-ink">
                 {goal ? "Reward goal is close" : "All reward goals unlocked"}
-              </Text>
-              <Text className="mt-1 font-body text-[12px] text-ink">
+              </AppText>
+              <AppText className="mt-1 font-body text-[12px] text-ink">
                 {goal ? `${pointsNeeded} points to ${goal.name}` : `${points} points earned`}
-              </Text>
+              </AppText>
             </View>
           </View>
           <View className="mt-3">
             <ProgressBar percent={rewardPercent} />
           </View>
-          <Text className="mt-2 font-body text-[11px] text-mist">
+          <AppText className="mt-2 font-body text-[11px] text-mist">
             {goal ? `${points} of ${goal.points} points` : `${points} points earned`}
-          </Text>
+          </AppText>
         </Card>
 
         <View className="mb-2">
@@ -160,7 +161,7 @@ export default function ChildProgressScreen({ bottomBar }: { bottomBar?: ReactNo
             className="h-11 flex-1 items-center justify-center rounded-[14px]"
             style={{ backgroundColor: "#E9F1E5", borderWidth: 1, borderColor: "#BCD0BB" }}
           >
-            <Text className="font-strong text-[14px] text-ink">View Rewards</Text>
+            <AppText className="font-strong text-[14px] text-ink">View Rewards</AppText>
           </Pressable>
           <Pressable
             accessibilityRole="button"
@@ -168,7 +169,7 @@ export default function ChildProgressScreen({ bottomBar }: { bottomBar?: ReactNo
             className="h-11 flex-1 items-center justify-center rounded-[14px]"
             style={{ backgroundColor: "#E5EFF5", borderWidth: 1, borderColor: "#BCD0BB" }}
           >
-            <Text className="font-strong text-[14px] text-ink">Visit Garden</Text>
+            <AppText className="font-strong text-[14px] text-ink">Visit Garden</AppText>
           </Pressable>
         </View>
       </ScrollView>
@@ -181,16 +182,16 @@ export default function ChildProgressScreen({ bottomBar }: { bottomBar?: ReactNo
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 36 }}>
             <View className="mb-4 flex-row items-center justify-between">
               <View className="flex-1 rounded-[16px] bg-white p-4 shadow-sm">
-                <Text className="font-body text-[11px] text-mist">Selected child</Text>
-                <Text className="font-strong text-[18px] text-ink">{child?.name ?? "Alex"}</Text>
+                <AppText className="font-body text-[11px] text-mist">Selected child</AppText>
+                <AppText className="font-strong text-[18px] text-ink">{child?.name ?? "Alex"}</AppText>
               </View>
               <Pressable onPress={() => setModalVisible(false)} className="ml-3 p-2">
-                <Text className="font-strong text-[15px] text-mist">Close</Text>
+                <AppText className="font-strong text-[15px] text-mist">Close</AppText>
               </Pressable>
             </View>
 
             <Card className="mb-4">
-              <Text className="mb-3 font-strong text-[13px] text-ink">Choose encouragement</Text>
+              <AppText className="mb-3 font-strong text-[13px] text-ink">Choose encouragement</AppText>
               <View className="flex-row gap-2">
                 <Pressable
                   onPress={() => {
@@ -199,8 +200,8 @@ export default function ChildProgressScreen({ bottomBar }: { bottomBar?: ReactNo
                   }}
                   className={`flex-1 items-center rounded-[14px] p-3 ${selectedType === "nice" ? "border-[1.5px] border-leaf bg-[#FFFCEB]" : "border border-mist/30 bg-white"}`}
                 >
-                  <Text className="font-strong text-[12px] text-ink">Nice work</Text>
-                  <Text className="text-[10px] text-mist">Warm praise</Text>
+                  <AppText className="font-strong text-[12px] text-ink">Nice work</AppText>
+                  <AppText className="text-[10px] text-mist">Warm praise</AppText>
                 </Pressable>
                 <Pressable
                   onPress={() => {
@@ -209,8 +210,8 @@ export default function ChildProgressScreen({ bottomBar }: { bottomBar?: ReactNo
                   }}
                   className={`flex-1 items-center rounded-[14px] p-3 ${selectedType === "keep" ? "border-[1.5px] border-leaf bg-[#FFFCEB]" : "border border-mist/30 bg-white"}`}
                 >
-                  <Text className="font-strong text-[12px] text-ink">Keep going</Text>
-                  <Text className="text-[10px] text-mist">Supportive</Text>
+                  <AppText className="font-strong text-[12px] text-ink">Keep going</AppText>
+                  <AppText className="text-[10px] text-mist">Supportive</AppText>
                 </Pressable>
                 <Pressable
                   onPress={() => {
@@ -219,14 +220,14 @@ export default function ChildProgressScreen({ bottomBar }: { bottomBar?: ReactNo
                   }}
                   className={`flex-1 items-center rounded-[14px] p-3 ${selectedType === "proud" ? "border-[1.5px] border-leaf bg-[#FFFCEB]" : "border border-mist/30 bg-white"}`}
                 >
-                  <Text className="font-strong text-[12px] text-ink">Proud of you</Text>
-                  <Text className="text-[10px] text-mist">Celebrate</Text>
+                  <AppText className="font-strong text-[12px] text-ink">Proud of you</AppText>
+                  <AppText className="text-[10px] text-mist">Celebrate</AppText>
                 </Pressable>
               </View>
             </Card>
 
             <Card className="mb-4">
-              <Text className="mb-2 font-strong text-[13px] text-ink">Optional message</Text>
+              <AppText className="mb-2 font-strong text-[13px] text-ink">Optional message</AppText>
               <TextInput
                 multiline
                 numberOfLines={4}
@@ -236,19 +237,19 @@ export default function ChildProgressScreen({ bottomBar }: { bottomBar?: ReactNo
                 className="h-24 rounded-[12px] border border-mist/30 bg-white p-3 font-body text-[14px] text-ink"
                 textAlignVertical="top"
               />
-              <Text className="mt-1 text-right font-body text-[11px] text-mist">{message.length} / 120</Text>
+              <AppText className="mt-1 text-right font-body text-[11px] text-mist">{message.length} / 120</AppText>
             </Card>
 
             <View className="mb-6">
               <Button label={`Send to ${child?.name ?? "Alex"}`} onPress={handleSend} />
             </View>
 
-            <Text className="mb-3 font-strong text-[14px] text-ink">Recent encouragement</Text>
+            <AppText className="mb-3 font-strong text-[14px] text-ink">Recent encouragement</AppText>
             <View className="gap-3">
               {history.map((item, index) => (
                 <View key={index} className={`rounded-[16px] p-4 ${item.bgClass}`}>
-                  <Text className="font-strong text-[14px] text-ink">{item.text}</Text>
-                  <Text className="mt-1 font-body text-[11px] text-mist">{item.time}</Text>
+                  <AppText className="font-strong text-[14px] text-ink">{item.text}</AppText>
+                  <AppText className="mt-1 font-body text-[11px] text-mist">{item.time}</AppText>
                 </View>
               ))}
             </View>

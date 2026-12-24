@@ -1,6 +1,7 @@
+import { AppText } from '@/components/app-text';
 import { useEffect, useRef, useState } from 'react';
 import { router } from 'expo-router';
-import { AppState, BackHandler, Text, View } from 'react-native';
+import { AppState, BackHandler, View } from 'react-native';
 import { Screen } from '@/components/screen';
 import { Button } from '@/components/button';
 import { FormField } from '../accounts/FormField';
@@ -57,13 +58,13 @@ export default function ParentUnlockScreen() {
     <Button label={busy ? 'Checking…' : 'Unlock Parent View'} onPress={unlock} disabled={busy} />
     {canReturn ? <Button label="Back to Child View" variant="secondary" onPress={cancel} disabled={busy} /> : null}
   </>}>
-    <Text accessibilityRole="header" className="mb-4 mt-8 text-center font-strong text-[24px] text-ink">Parent access</Text>
-    <Text className="mb-7 text-center font-body text-[16px] text-ink">Enter your login password to return to the parent view.</Text>
+    <AppText accessibilityRole="header" className="mb-4 mt-8 text-center font-strong text-[24px] text-ink">Parent access</AppText>
+    <AppText className="mb-7 text-center font-body text-[16px] text-ink">Enter your login password to return to the parent view.</AppText>
     <FormField label="Parent password" placeholder="Enter your account password" value={password}
       onChangeText={value => { setPassword(value); setError(''); }} secureTextEntry autoCapitalize="none" autoCorrect={false}
       autoComplete="off" textContentType="none" editable={!busy} onSubmitEditing={unlock} />
-    <Text className="mt-3 font-body text-[13px] text-mist">An internet connection is needed to check your password.</Text>
-    {storageError ? <Text className="mt-3 font-body text-[13px] text-ink">{storageError}</Text> : null}
-    {error ? <View className="mt-4"><Text accessibilityRole="alert" className="font-body text-[14px] text-[#A23535]">{error}</Text></View> : null}
+    <AppText className="mt-3 font-body text-[13px] text-mist">An internet connection is needed to check your password.</AppText>
+    {storageError ? <AppText className="mt-3 font-body text-[13px] text-ink">{storageError}</AppText> : null}
+    {error ? <View className="mt-4"><AppText accessibilityRole="alert" className="font-body text-[14px] text-[#A23535]">{error}</AppText></View> : null}
   </Screen>;
 }

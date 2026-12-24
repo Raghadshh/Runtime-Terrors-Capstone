@@ -1,10 +1,11 @@
+import { AppText } from '@/components/app-text';
 /**
  * Child Photo Upload Screen (Figma 18B / photo upload flow)
  * Allows child to select/attach a completion photo and submit it for parent review.
  */
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { Text, View, Pressable, Image, TextInput } from "react-native";
+import { View, Pressable, Image, TextInput } from "react-native";
 import { Header } from "@/components/header";
 import { Button } from "@/components/button";
 import { Screen } from "@/components/screen";
@@ -50,8 +51,8 @@ export default function ChildPhotoUploadScreen() {
     <Screen>
       <Header title="Upload Completion Photo" />
       <View className="my-4 rounded-[20px] bg-white p-4">
-        <Text className="font-strong text-[18px] text-ink">{task?.title}</Text>
-        <Text className="mt-1 font-body text-[13px] text-mist">Your parent requires a photo review for this task.</Text>
+        <AppText className="font-strong text-[18px] text-ink">{task?.title}</AppText>
+        <AppText className="mt-1 font-body text-[13px] text-mist">Your parent requires a photo review for this task.</AppText>
       </View>
 
       {photoUrl ? (
@@ -61,7 +62,7 @@ export default function ChildPhotoUploadScreen() {
       ) : null}
 
       <View className="my-3">
-        <Text className="mb-2 font-strong text-[14px] text-ink">Photo URL or Image Link</Text>
+        <AppText className="mb-2 font-strong text-[14px] text-ink">Photo URL or Image Link</AppText>
         <TextInput
           value={photoUrl}
           onChangeText={setPhotoUrl}

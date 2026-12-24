@@ -1,6 +1,7 @@
+import { AppText } from '@/components/app-text';
 import { useState } from 'react';
 import { useRouter } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import { Screen, EmptyState, FormError } from '@/components/screen';
 import { Header } from '@/components/header';
@@ -37,18 +38,18 @@ export default function RoutineListScreen() {
           onPress={() => setSelecting(true)}
           style={[s.card, { paddingVertical: 12 }]}
         >
-          <Text style={s.muted}>{parent ? 'Parent view' : 'Independent view'}</Text>
+          <AppText style={s.muted}>{parent ? 'Parent view' : 'Independent view'}</AppText>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <Text style={[s.heading, { fontSize: 16 }]}>
+            <AppText style={[s.heading, { fontSize: 16 }]}>
               {parent ? child?.name ?? 'Add a child profile' : user?.preferredName || user?.name || 'For you'}
-            </Text>
-            {parent ? <Text style={s.body}>⌄</Text> : null}
+            </AppText>
+            {parent ? <AppText style={s.body}>⌄</AppText> : null}
           </View>
         </Pressable>
       </View>
 
-      <Text style={[s.heading, { marginBottom: 12 }]}>Your routines</Text>
-      {loading ? <Text style={s.muted}>Loading routines…</Text> : null}
+      <AppText style={[s.heading, { marginBottom: 12 }]}>Your routines</AppText>
+      {loading ? <AppText style={s.muted}>Loading routines…</AppText> : null}
       <FormError message={error} />
       {error ? <RoutineAction label="Try again" secondary onPress={() => void reload()} /> : null}
 
@@ -73,16 +74,16 @@ export default function RoutineListScreen() {
           >
             <View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 9, backgroundColor: tint }} />
             <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: tint, justifyContent: 'center', alignItems: 'center', marginLeft: 5 }}>
-              <Text style={[s.body, { fontSize: 30 }]}>+</Text>
+              <AppText style={[s.body, { fontSize: 30 }]}>+</AppText>
             </View>
             <View style={{ flex: 1, gap: 5 }}>
-              <Text style={s.heading}>{routine.name}</Text>
-              <Text style={s.muted}>{routine.steps.length} steps · {duration} min</Text>
-              <Text style={[s.label, { color: '#2C7A4B', fontSize: 12 }]}>
+              <AppText style={s.heading}>{routine.name}</AppText>
+              <AppText style={s.muted}>{routine.steps.length} steps · {duration} min</AppText>
+              <AppText style={[s.label, { color: '#2C7A4B', fontSize: 12 }]}>
                 {done ? done + ' of ' + routine.steps.length + ' complete' : routineOccursOn(routine, today) ? 'Ready to start' : repeatDays(routine.days) + ' · ' + formatClock(routine.time)}
-              </Text>
+              </AppText>
             </View>
-            <Text style={[s.heading, { fontSize: 28 }]}>›</Text>
+            <AppText style={[s.heading, { fontSize: 28 }]}>›</AppText>
           </Pressable>
         );
       })}
@@ -98,7 +99,7 @@ export default function RoutineListScreen() {
         />
 
         {parent && !child ? <RoutineAction label="Add child profile" secondary onPress={() => router.push('/child-profile')} /> : null}
-        <Text style={s.muted}>Small steps make routines easier to follow.</Text>
+        <AppText style={s.muted}>Small steps make routines easier to follow.</AppText>
       </View>
 
       <RoutineModal visible={selecting} onClose={() => setSelecting(false)} title="Choose a child">

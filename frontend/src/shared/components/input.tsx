@@ -1,7 +1,8 @@
 /**
  * Labeled field matching the Figma wireframe input: white card, muted label, ink value.
  */
-import { Text, TextInput, View } from "react-native";
+import { TextInput, View } from "react-native";
+import { AppText } from "./app-text";
 
 interface InputProps {
   label: string;
@@ -24,7 +25,7 @@ export function Input({
 }: InputProps) {
   return (
     <View className={`w-full gap-1.5 rounded-[20px] bg-white p-[14px] ${multiline ? "min-h-[96px]" : "h-[82px]"}`}>
-      <Text className="font-brand text-[13px] leading-[18px] text-muted">{label}</Text>
+      <AppText className="font-brand text-[13px] leading-[18px] text-muted">{label}</AppText>
       <TextInput
         value={value}
         onChangeText={onChangeText}

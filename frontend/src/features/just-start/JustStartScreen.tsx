@@ -1,10 +1,11 @@
+import { AppText } from '@/components/app-text';
 ﻿/**
  * F7 Just Start Mode (R12): a 5-minute countdown that starts right away, a tiny first step,
  * and friendly messages, with no pressure to finish the whole task.
  */
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 
 import { Button } from "@/components/button";
 import { Header } from "@/components/header";
@@ -33,7 +34,7 @@ export default function JustStartScreen({ taskId, childView = false }: { taskId:
     return (
       <Screen>
         <Header title="Just Start" />
-        <Text className="font-body text-[15px] text-ink">This task was not found. It may have been deleted.</Text>
+        <AppText className="font-body text-[15px] text-ink">This task was not found. It may have been deleted.</AppText>
       </Screen>
     );
   }
@@ -73,14 +74,14 @@ export default function JustStartScreen({ taskId, childView = false }: { taskId:
     <Screen>
       <Header title="Just Start" />
 
-      <Text className="text-center font-strong text-[22px] text-ink">{task.title}</Text>
-      <Text className="mt-1 text-center font-body text-[15px] text-mist">
+      <AppText className="text-center font-strong text-[22px] text-ink">{task.title}</AppText>
+      <AppText className="mt-1 text-center font-body text-[15px] text-mist">
         {JUST_START_MINUTES} minutes only. You don't have to finish.
-      </Text>
+      </AppText>
 
       <View className="mt-4 rounded-[18px] p-4" style={{ backgroundColor: "#FFF1B8" }}>
-        <Text className="font-strong text-[12px] uppercase text-mist">Tiny first step</Text>
-        <Text className="mt-1 font-strong text-[17px] text-ink">{tinyFirstStep(task)}</Text>
+        <AppText className="font-strong text-[12px] uppercase text-mist">Tiny first step</AppText>
+        <AppText className="mt-1 font-strong text-[17px] text-ink">{tinyFirstStep(task)}</AppText>
       </View>
 
       <View className="mt-6">
@@ -88,9 +89,9 @@ export default function JustStartScreen({ taskId, childView = false }: { taskId:
       </View>
 
       <View className="mt-4 rounded-[18px] p-4" style={{ backgroundColor: finished ? "#E3F0DD" : "#DDECF4" }}>
-        <Text accessibilityLiveRegion="polite" className="text-center font-strong text-[16px] text-ink">
+        <AppText accessibilityLiveRegion="polite" className="text-center font-strong text-[16px] text-ink">
           {encouragement(timer.status, timer.progress)}
-        </Text>
+        </AppText>
       </View>
 
       <View className="mt-6 gap-3">

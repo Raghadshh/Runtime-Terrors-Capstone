@@ -1,4 +1,5 @@
-import { StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
+import { AppText } from '@/components/app-text';
+import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { colors, fonts } from './theme';
 
@@ -12,7 +13,7 @@ export function FormField({ label, error, hint, ...inputProps }: Props) {
   return (
     <View>
       <View style={[styles.card, error ? styles.errorCard : null]}>
-        <Text style={styles.label}>{label}</Text>
+        <AppText style={styles.label}>{label}</AppText>
         <TextInput
           accessibilityLabel={label}
           placeholderTextColor={colors.ink}
@@ -20,8 +21,8 @@ export function FormField({ label, error, hint, ...inputProps }: Props) {
           {...inputProps}
         />
       </View>
-      {hint ? <Text style={styles.hint}>{hint}</Text> : null}
-      {error ? <Text style={styles.error}>{error}</Text> : null}
+      {hint ? <AppText style={styles.hint}>{hint}</AppText> : null}
+      {error ? <AppText style={styles.error}>{error}</AppText> : null}
     </View>
   );
 }

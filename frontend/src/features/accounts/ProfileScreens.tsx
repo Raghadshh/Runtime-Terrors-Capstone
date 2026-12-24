@@ -1,6 +1,7 @@
+import { AppText } from '@/components/app-text';
 import { useEffect, useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
-import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, View } from 'react-native';
 
 import { AccountButton, AccountScreen } from './AccountScreen';
 import { useAccounts, type AccountRole } from './AccountsContext';
@@ -40,8 +41,8 @@ function RoleCard({ title, description, selected, onPress }: { title: string; de
   return (
     <Pressable accessibilityRole="radio" accessibilityState={{ selected }} onPress={onPress} style={styles.roleCard}>
       <View style={styles.roleText}>
-        <View style={styles.roleLabel}><View style={[styles.radio, selected && styles.selectedRadio]}>{selected ? <View style={styles.radioDot} /> : null}</View><Text style={styles.roleTitle}>{title}</Text></View>
-        <Text style={styles.roleDescription}>{description}</Text>
+        <View style={styles.roleLabel}><View style={[styles.radio, selected && styles.selectedRadio]}>{selected ? <View style={styles.radioDot} /> : null}</View><AppText style={styles.roleTitle}>{title}</AppText></View>
+        <AppText style={styles.roleDescription}>{description}</AppText>
       </View>
     </Pressable>
   );
@@ -94,7 +95,7 @@ function AdultProfileScreen({ independent }: { independent: boolean }) {
       <FormField label="Your name" placeholder="Enter your full name" value={name} onChangeText={(value) => { setName(value); setError(''); }} autoComplete="name" error={error === 'Profile saved.' ? undefined : error} />
       <FormField label="What should we call you? (optional)" placeholder="Enter your preferred name" value={nickname} onChangeText={setNickname} />
       {!editing && !independent && fullName ? <AccountButton label="Manage Child Profiles" kind="secondary" onPress={() => router.push('/children')} /> : null}
-      {!editing && !independent && fullName ? <Pressable accessibilityRole="button" onPress={logOut}><Text style={styles.logoutText}>Log Out</Text></Pressable> : null}
+      {!editing && !independent && fullName ? <Pressable accessibilityRole="button" onPress={logOut}><AppText style={styles.logoutText}>Log Out</AppText></Pressable> : null}
     </AccountScreen>
   );
 }
@@ -117,10 +118,10 @@ export function ChildrenScreen() {
       secondary={{ label: 'Back', onPress: () => router.replace('/home') }}
     >
       {children.length === 0 ? (
-        <View style={styles.emptyCard}><Text style={styles.emptyText}>No child profiles yet. Add one to get started.</Text></View>
+        <View style={styles.emptyCard}><AppText style={styles.emptyText}>No child profiles yet. Add one to get started.</AppText></View>
       ) : children.map((child) => (
         <Pressable key={child.id} accessibilityRole="button" onPress={() => router.push({ pathname: '/child-profile', params: { id: child.id } })} style={styles.childCard}>
-          <View><Text style={styles.roleTitle}>{child.name}</Text><Text style={styles.roleDescription}>Edit child profile  →</Text></View>
+          <View><AppText style={styles.roleTitle}>{child.name}</AppText><AppText style={styles.roleDescription}>Edit child profile  →</AppText></View>
         </Pressable>
       ))}
     </AccountScreen>
@@ -182,7 +183,7 @@ export function ChildProfileScreen() {
     >
       <FormField label="Child’s name" placeholder="Enter a first name or nickname" value={name} onChangeText={setName} error={submitted ? errors.name : undefined} />
       <FormField label="Age in years" placeholder="Enter age" value={age} onChangeText={setAge} keyboardType="number-pad" error={submitted ? errors.age : undefined} />
-      {existing ? <Pressable accessibilityRole="button" onPress={confirmDelete}><Text style={styles.deleteText}>Delete child profile</Text></Pressable> : null}
+      {existing ? <Pressable accessibilityRole="button" onPress={confirmDelete}><AppText style={styles.deleteText}>Delete child profile</AppText></Pressable> : null}
     </AccountScreen>
   );
 }

@@ -1,10 +1,11 @@
+import { AppText } from '@/components/app-text';
 /**
 - Completion Review Screen (Figma Screen 41)
 - Parent inspects the submitted photo, leaves optional feedback, and approves or requests changes.
  */
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { Text, View, TextInput, Image, ScrollView } from "react-native";
+import { View, TextInput, Image, ScrollView } from "react-native";
 import { Header } from "@/components/header";
 import { Button } from "@/components/button";
 import { Screen } from "@/components/screen";
@@ -77,7 +78,7 @@ export default function CompletionReviewScreen() {
     return (
       <Screen>
         <Header title="Completion Review" />
-        <Text className="font-body text-[15px] text-ink">Task not found.</Text>
+        <AppText className="font-body text-[15px] text-ink">Task not found.</AppText>
       </Screen>
     );
   }
@@ -87,22 +88,22 @@ export default function CompletionReviewScreen() {
       <Header title="Completion Review" />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 24 }}>
         <View className="mb-4 rounded-[16px] bg-white p-4">
-          <Text className="font-strong text-[18px] text-ink">{task.title}</Text>
-          <Text className="mt-1 font-body text-[12px] text-mist">Completed today • {task.points} points</Text>
+          <AppText className="font-strong text-[18px] text-ink">{task.title}</AppText>
+          <AppText className="mt-1 font-body text-[12px] text-mist">Completed today • {task.points} points</AppText>
         </View>
 
-        <Text className="mb-2 font-strong text-[14px] text-ink">Completion photo</Text>
+        <AppText className="mb-2 font-strong text-[14px] text-ink">Completion photo</AppText>
         <View className="mb-4 overflow-hidden rounded-[20px] border border-sage bg-white">
           {task.completionPhotoUrl ? (
             <Image source={{ uri: task.completionPhotoUrl }} style={{ width: "100%", height: 220 }} resizeMode="cover" />
           ) : (
             <View className="h-[200px] items-center justify-center bg-[#F9FCF8]">
-              <Text className="font-body text-[14px] text-mist">No photo provided</Text>
+              <AppText className="font-body text-[14px] text-mist">No photo provided</AppText>
             </View>
           )}
         </View>
 
-        <Text className="mb-2 font-strong text-[14px] text-ink">Parent feedback (optional)</Text>
+        <AppText className="mb-2 font-strong text-[14px] text-ink">Parent feedback (optional)</AppText>
         <TextInput
           value={feedback}
           onChangeText={setFeedback}

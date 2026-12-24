@@ -1,9 +1,10 @@
+import { AppText } from '@/components/app-text';
 /**
  * Create or edit a real-life reward (Figma screen 28).
  * Saves through the rewards table in Supabase.
  */
 import { useEffect, useState, type ReactNode } from "react";
-import { Alert, Pressable, Text, TextInput, View } from "react-native";
+import { Alert, Pressable, TextInput, View } from "react-native";
 import { useRouter } from "expo-router";
 
 import { Header } from "@/components/header";
@@ -27,7 +28,7 @@ export default function RewardFormScreen({ rewardId, bottomBar }: RewardFormScre
     return (
       <Screen bottomBar={bottomBar}>
         <Header title="Edit Reward" />
-        <Text className="font-body text-[14px] text-mist">Loading reward…</Text>
+        <AppText className="font-body text-[14px] text-mist">Loading reward…</AppText>
       </Screen>
     );
   }
@@ -36,7 +37,7 @@ export default function RewardFormScreen({ rewardId, bottomBar }: RewardFormScre
     return (
       <Screen bottomBar={bottomBar}>
         <Header title="Edit Reward" />
-        <Text className="font-body text-[14px] text-mist">This reward was not found.</Text>
+        <AppText className="font-body text-[14px] text-mist">This reward was not found.</AppText>
       </Screen>
     );
   }
@@ -164,7 +165,7 @@ function RewardForm({ rewardId, original, bottomBar }: { rewardId?: string; orig
           multiline
         />
 
-        <Text className="mt-1 font-body text-[12px] text-ink">For</Text>
+        <AppText className="mt-1 font-body text-[12px] text-ink">For</AppText>
         <View className="gap-2">
           {parent
             ? children.map(profile => {
@@ -188,12 +189,12 @@ function RewardForm({ rewardId, original, bottomBar }: { rewardId?: string; orig
           />
         </View>
 
-        <Text className="mt-1 font-body text-[12px] text-ink">Reward preview</Text>
+        <AppText className="mt-1 font-body text-[12px] text-ink">Reward preview</AppText>
         <View className="flex-row items-center rounded-[20px] px-4 py-4" style={{ backgroundColor: "#FCF2C8" }}>
           <StarIcon size={28} />
           <View className="ml-3 flex-1">
-            <Text className="font-strong text-[16px] text-ink">{name.trim() || "Your reward"}</Text>
-            <Text className="mt-1 font-body text-[12px] text-ink">Unlocks at {previewPoints} points</Text>
+            <AppText className="font-strong text-[16px] text-ink">{name.trim() || "Your reward"}</AppText>
+            <AppText className="mt-1 font-body text-[12px] text-ink">Unlocks at {previewPoints} points</AppText>
           </View>
         </View>
 
@@ -206,7 +207,7 @@ function RewardForm({ rewardId, original, bottomBar }: { rewardId?: string; orig
           className={`mt-1 h-[52px] items-center justify-center rounded-[16px] ${busy ? "opacity-50" : "active:opacity-80"}`}
           style={{ backgroundColor: "#86B38E" }}
         >
-          <Text className="font-strong text-[16px] text-white">{busy ? "Saving…" : "Save Reward"}</Text>
+          <AppText className="font-strong text-[16px] text-white">{busy ? "Saving…" : "Save Reward"}</AppText>
         </Pressable>
 
         {rewardId ? (
@@ -216,7 +217,7 @@ function RewardForm({ rewardId, original, bottomBar }: { rewardId?: string; orig
             onPress={confirmDelete}
             className="h-[52px] items-center justify-center rounded-[16px] bg-white"
           >
-            <Text className="font-strong text-[15px] text-[#B65C56]">Delete Reward</Text>
+            <AppText className="font-strong text-[15px] text-[#B65C56]">Delete Reward</AppText>
           </Pressable>
         ) : null}
       </View>
@@ -243,7 +244,7 @@ function RewardField({
 }) {
   return (
     <View className={`w-full rounded-[20px] bg-white px-4 ${multiline ? "min-h-[96px] py-3" : "h-[70px] py-3"}`}>
-      <Text className="font-body text-[11px] text-mist">{label}</Text>
+      <AppText className="font-body text-[11px] text-mist">{label}</AppText>
       <TextInput
         value={value}
         onChangeText={onChangeText}
@@ -278,8 +279,8 @@ function ForCard({
       onPress={onPress}
       className={`rounded-[18px] bg-white px-4 py-3 ${selected ? "border-[1.5px] border-leaf" : ""}`}
     >
-      <Text className="font-strong text-[14px] text-ink">{label}</Text>
-      <Text className={`mt-1 font-body text-[11px] ${selected ? "text-sprout" : "text-mist"}`}>{caption}</Text>
+      <AppText className="font-strong text-[14px] text-ink">{label}</AppText>
+      <AppText className={`mt-1 font-body text-[11px] ${selected ? "text-sprout" : "text-mist"}`}>{caption}</AppText>
     </Pressable>
   );
 }

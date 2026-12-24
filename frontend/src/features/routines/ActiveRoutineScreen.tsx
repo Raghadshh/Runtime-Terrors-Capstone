@@ -1,8 +1,9 @@
+import { AppText } from '@/components/app-text';
 // Basic routine execution (R18). Focus Mode can build on this saved step progress.
 import { FocusModeView } from './FocusModeView';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'expo-router';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { Screen, FormError } from '@/components/screen';
 import { Header } from '@/components/header';
@@ -58,7 +59,7 @@ export default function ActiveRoutineScreen({ routineId, childView = false }: { 
     return (
       <Screen>
         <Header title="Active Routine" />
-        <Text style={s.body}>{loading ? 'Loading routine…' : 'This routine was not found.'}</Text>
+        <AppText style={s.body}>{loading ? 'Loading routine…' : 'This routine was not found.'}</AppText>
         <FormError message={loadError} />
       </Screen>
     );
@@ -68,8 +69,8 @@ export default function ActiveRoutineScreen({ routineId, childView = false }: { 
       <Screen>
         <Header title="Active Routine" />
         <View style={{ gap: 22, paddingTop: 70 }}>
-          <Text style={[s.heading, { textAlign: 'center', fontSize: 28 }]}>Nice job!</Text>
-          <Text style={[s.body, { textAlign: 'center' }]}>{routine.name} is complete for today.</Text>
+          <AppText style={[s.heading, { textAlign: 'center', fontSize: 28 }]}>Nice job!</AppText>
+          <AppText style={[s.body, { textAlign: 'center' }]}>{routine.name} is complete for today.</AppText>
           <ProgressBar percent={100} />
           <RoutineAction label="Back to Routine" onPress={details} />
         </View>
@@ -91,20 +92,20 @@ export default function ActiveRoutineScreen({ routineId, childView = false }: { 
     <Screen>
       <Header title="Active Routine" />
       <View style={{ gap: 18 }}>
-        <Text style={[s.label, { textAlign: 'center', color: '#2C7A4B' }]}>
+        <AppText style={[s.label, { textAlign: 'center', color: '#2C7A4B' }]}>
           Step {currentIndex + 1} of {routine.steps.length}
-        </Text>
+        </AppText>
         <ProgressBar percent={(done / routine.steps.length) * 100} />
         <View style={{ alignItems: 'center', marginTop: 10 }}>
           <Svg width={172} height={172} viewBox="0 0 172 172">
             <Circle cx={86} cy={86} r={75} stroke="#DDECF4" strokeWidth={20} fill="white" />
           </Svg>
-          <Text style={[s.heading, { fontSize: 25, marginTop: 12, textAlign: 'center' }]}>{step.title}</Text>
-          <Text style={[s.muted, { marginTop: 8 }]}>One small step at a time.</Text>
-          <Text style={[s.heading, { fontSize: 48, marginTop: 22, fontVariant: ['tabular-nums'] }]}>
+          <AppText style={[s.heading, { fontSize: 25, marginTop: 12, textAlign: 'center' }]}>{step.title}</AppText>
+          <AppText style={[s.muted, { marginTop: 8 }]}>One small step at a time.</AppText>
+          <AppText style={[s.heading, { fontSize: 48, marginTop: 22, fontVariant: ['tabular-nums'] }]}>
             {formatClock(timer.remainingSeconds)}
-          </Text>
-          <Text style={s.muted}>Optional step timer</Text>
+          </AppText>
+          <AppText style={s.muted}>Optional step timer</AppText>
         </View>
         {/* Focus Mode button lives only on active steps */}
         <RoutineAction 
@@ -122,7 +123,7 @@ export default function ActiveRoutineScreen({ routineId, childView = false }: { 
           onPress={() => timer.toggle()} 
         />
         <FormError message={error || loadError} />
-        {!scheduled ? <Text style={s.muted}>This routine is not scheduled for today.</Text> : null}
+        {!scheduled ? <AppText style={s.muted}>This routine is not scheduled for today.</AppText> : null}
         <RoutineAction 
           label={busy ? 'Saving…' : step.completed ? 'Step already complete' : 'Done with this step'}
           disabled={busy || paused || !scheduled || step.completed} 

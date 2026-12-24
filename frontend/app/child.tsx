@@ -1,7 +1,8 @@
+import { AppText } from '@/components/app-text';
 import { useCallback, useState } from 'react';
 import { useParentAccess } from '../src/features/parent-access/ParentAccessProvider';
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import { Button } from '../src/shared/components/button';
 import ChildDashboardScreen from '../src/features/child-dashboard/child';
 import { useAccounts } from '../src/features/accounts/AccountsContext';
@@ -24,11 +25,11 @@ export default function ChildDashboard() {
   useFocusEffect(useCallback(() => {
     if (target && child?.id !== target.id) chooseChild(target.id);
   }, [target?.id, child?.id]));
-  if (loading) return <Text>Loading…</Text>;
+  if (loading) return <AppText>Loading…</AppText>;
   if (!userId) return <Redirect href="/login" />;
   if (role !== 'parent') return <Redirect href="/home" />;
   if (!target) return <Redirect href="/choose-child" />;
-  if (error) return <View style={{ padding: 28 }}><Text>{error}</Text><Button label="Back" onPress={() => { router.replace('/choose-child'); }} /></View>;
-  if (!ready || !locked || childId !== target.id || child?.id !== target.id) return <Text>Loading child…</Text>;
+  if (error) return <View style={{ padding: 28 }}><AppText>{error}</AppText><Button label="Back" onPress={() => { router.replace('/choose-child'); }} /></View>;
+  if (!ready || !locked || childId !== target.id || child?.id !== target.id) return <AppText>Loading child…</AppText>;
   return <ChildDashboardScreen />;
 }

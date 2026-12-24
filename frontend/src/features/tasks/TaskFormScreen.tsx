@@ -1,3 +1,4 @@
+import { AppText } from '@/components/app-text';
 /**
 - F1 create / edit task screen (R5, R6, R7, R8, R10 settings).
 - Uses F15's DurationPicker for "How long?".
@@ -5,7 +6,7 @@
  */
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Switch, Text, View } from "react-native";
+import { Switch, View } from "react-native";
 
 import { Button } from "@/components/button";
 import { BellIcon } from "@/components/icons";
@@ -70,7 +71,7 @@ export default function TaskFormScreen({ taskId }: { taskId?: string }) {
     return (
       <Screen>
         <Header title="Edit Task" />
-        <Text className="font-body text-[15px] text-ink">This task was not found. It may have been deleted.</Text>
+        <AppText className="font-body text-[15px] text-ink">This task was not found. It may have been deleted.</AppText>
       </Screen>
     );
   }
@@ -110,14 +111,14 @@ export default function TaskFormScreen({ taskId }: { taskId?: string }) {
       <Header title={existing ? "Edit Task" : "Create Task"} />
 
       <View className="mb-4 rounded-[20px] bg-white p-4">
-      <View className="mb-3 rounded-[16px] p-3" style={{ backgroundColor: "#FFF1B8" }}><Text className="font-strong text-[17px] text-ink">What needs to get done?</Text></View>
+      <View className="mb-3 rounded-[16px] p-3" style={{ backgroundColor: "#FFF1B8" }}><AppText className="font-strong text-[17px] text-ink">What needs to get done?</AppText></View>
       <Input label="Task name" value={form.title} onChangeText={(title) => set({ title })} placeholder="e.g. Brush teeth" />
       <FieldError message={errors.title} />
       <View className="h-3" />
       <Input label="Details (optional)" value={form.description} onChangeText={(description) => set({ description })} placeholder="What does done look like?" multiline />
       <FieldError message={errors.description} />
       </View>
-      <Text className="font-body text-[13px] text-mist">{isParent ? "Parent account — assign this task to a child below." : "Independent account — tasks are for you. Use a parent account to assign to a child."}</Text>
+      <AppText className="font-body text-[13px] text-mist">{isParent ? "Parent account — assign this task to a child below." : "Independent account — tasks are for you. Use a parent account to assign to a child."}</AppText>
 
       {isParent ? (
         <>
@@ -127,13 +128,13 @@ export default function TaskFormScreen({ taskId }: { taskId?: string }) {
               <Chip key={profile.id} label={profile.name} selected={form.childId === profile.id} onPress={() => set({ childId: profile.id })} />
             ))}
           </ChipRow>
-          {children.length === 0 ? <Text className="font-body text-[14px] text-mist">Add a child profile first.</Text> : null}
+          {children.length === 0 ? <AppText className="font-body text-[14px] text-mist">Add a child profile first.</AppText> : null}
           <FieldError message={errors.childId} />
         </>
       ) : null}
 
       <View className="mt-4 rounded-[20px] p-4" style={{ backgroundColor: "#DDECF4" }}>
-      <Text className="mb-3 font-strong text-[17px] text-ink">When?</Text>
+      <AppText className="mb-3 font-strong text-[17px] text-ink">When?</AppText>
       <FieldLabel>DAY</FieldLabel>
       <ChipRow>
         <Chip label="Today" selected={form.date === today} onPress={() => set({ date: today })} />
@@ -150,9 +151,9 @@ export default function TaskFormScreen({ taskId }: { taskId?: string }) {
       <FieldError message={errors.date} />
 
       <FieldLabel>TIME</FieldLabel>
-      <Text accessibilityLabel={`Time: ${formatClock(form.time)}`} className="mb-2 text-center font-strong text-[24px] text-ink">
+      <AppText accessibilityLabel={`Time: ${formatClock(form.time)}`} className="mb-2 text-center font-strong text-[24px] text-ink">
         {formatClock(form.time)}
-      </Text>
+      </AppText>
       <Stepper label="hour" value="Hour" onMinus={() => set({ time: shiftTime(form.time, -60) })} onPlus={() => set({ time: shiftTime(form.time, 60) })} />
       <View className="h-2" />
       <Stepper label="minute" value="Minute" onMinus={() => set({ time: shiftTime(form.time, -1) })} onPlus={() => set({ time: shiftTime(form.time, 1) })} />
@@ -164,7 +165,7 @@ export default function TaskFormScreen({ taskId }: { taskId?: string }) {
       <FieldError message={errors.durationMinutes} />
 
       <View className="mt-4 rounded-[20px] p-4" style={{ backgroundColor: "#F8D8CF" }}>
-      <Text className="mb-3 font-strong text-[16px] text-ink">Repeat</Text>
+      <AppText className="mb-3 font-strong text-[16px] text-ink">Repeat</AppText>
       <ChipRow>
         {REPEATS.map((option) => (
           <Chip
@@ -189,7 +190,7 @@ export default function TaskFormScreen({ taskId }: { taskId?: string }) {
 
       <FieldLabel>REMINDER</FieldLabel>
       <View className="flex-row items-center justify-between rounded-[20px] px-4 py-3" style={{ backgroundColor: "#DDECF4" }}>
-        <View className="flex-row items-center gap-2"><BellIcon /><Text className="font-strong text-[16px] text-ink">{form.reminderEnabled ? "Remind me" : "No reminder"}</Text></View>
+        <View className="flex-row items-center gap-2"><BellIcon /><AppText className="font-strong text-[16px] text-ink">{form.reminderEnabled ? "Remind me" : "No reminder"}</AppText></View>
         <Switch accessibilityLabel="Reminder" value={form.reminderEnabled} onValueChange={(reminderEnabled) => set({ reminderEnabled })} />
       </View>
       {form.reminderEnabled ? (
@@ -206,8 +207,8 @@ export default function TaskFormScreen({ taskId }: { taskId?: string }) {
       <FieldLabel>COMPLETION VERIFICATION</FieldLabel>
       <View className="flex-row items-center justify-between rounded-[20px] px-4 py-3" style={{ backgroundColor: "#DDECF4" }}>
         <View className="flex-1 pr-3">
-          <Text className="font-strong text-[15px] text-ink">Require a completion photo</Text>
-          <Text className="font-body text-[12px] text-mist">Optional • Ask your child to upload a picture.</Text>
+          <AppText className="font-strong text-[15px] text-ink">Require a completion photo</AppText>
+          <AppText className="font-body text-[12px] text-mist">Optional • Ask your child to upload a picture.</AppText>
         </View>
         <Switch
           accessibilityLabel="Require a completion photo"

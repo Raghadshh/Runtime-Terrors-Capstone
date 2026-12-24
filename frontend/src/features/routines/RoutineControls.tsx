@@ -1,4 +1,5 @@
-import { Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
+import { AppText } from '@/components/app-text';
+import { Modal, Pressable, ScrollView, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 import type { ReactNode } from 'react';
 import { useAppTheme } from '../themes/ThemeProvider';
 import { colors, fonts } from '../accounts/theme';
@@ -8,7 +9,7 @@ import { CheckIcon } from '@/components/icons';
 export const routineColors = ['#FFF1B8', '#DDECF4', '#F8D8CF', '#E3F0DD'];
 export function RoutineField({ label, ...props }: TextInputProps & { label: string }) {
   return <View style={{ gap: 7 }}>
-    <Text style={routineStyles.label}>{label}</Text>
+    <AppText style={routineStyles.label}>{label}</AppText>
     <TextInput accessibilityLabel={label} placeholderTextColor="#718897" style={routineStyles.input} {...props} />
   </View>;
 }
@@ -19,7 +20,7 @@ export function RoutineAction({ label, onPress, disabled, secondary, danger, tin
   return <Pressable accessibilityRole="button" disabled={disabled} onPress={onPress}
     style={[routineStyles.action, { backgroundColor: palette.accent }, secondary ? routineStyles.secondary : null,
       tint ? { backgroundColor: tint } : null, danger ? { borderColor: '#A23535' } : null, disabled ? { opacity: 0.5 } : null]}>
-    <Text style={[routineStyles.actionText, secondary ? { color: colors.ink } : null, danger ? { color: '#A23535' } : null]}>{label}</Text>
+    <AppText style={[routineStyles.actionText, secondary ? { color: colors.ink } : null, danger ? { color: '#A23535' } : null]}>{label}</AppText>
   </Pressable>;
 }
 export function RoundCheck({ checked }: { checked: boolean }) {
@@ -36,7 +37,7 @@ export function RoutineModal({ visible, onClose, children, title }: {
     <View style={routineStyles.backdrop}>
       <View style={[routineStyles.modal, { backgroundColor: palette.background }]}>
         <ScrollView keyboardShouldPersistTaps="handled">
-          <Text accessibilityRole="header" style={[routineStyles.heading, { marginBottom: 18 }]}>{title}</Text>
+          <AppText accessibilityRole="header" style={[routineStyles.heading, { marginBottom: 18 }]}>{title}</AppText>
           {children}
         </ScrollView>
       </View>

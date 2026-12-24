@@ -1,6 +1,7 @@
+import { AppText } from '@/components/app-text';
 import { useState } from 'react';
 import { useRouter } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { randomUUID } from 'expo-crypto';
 import { Screen, FormError } from '@/components/screen';
 import { Header } from '@/components/header';
@@ -21,7 +22,7 @@ export default function RoutineDetailScreen({ routineId, childView = false }: { 
   const [busy, setBusy] = useState(false);
   const [deleting, setDeleting] = useState(false);
   if (!routine) return <Screen bottomBar={childView ? undefined : <RoutineNavigation />}>
-    <Header title="Routine Details" /><Text style={s.body}>{loading ? 'Loading routine…' : 'This routine was not found.'}</Text><FormError message={loadError} />
+    <Header title="Routine Details" /><AppText style={s.body}>{loading ? 'Loading routine…' : 'This routine was not found.'}</AppText><FormError message={loadError} />
   </Screen>;
   const done = routine.steps.filter(step => step.completed).length;
   const complete = routine.steps.length > 0 && done === routine.steps.length;
@@ -55,26 +56,26 @@ export default function RoutineDetailScreen({ routineId, childView = false }: { 
   return <Screen bottomBar={childView ? undefined : <RoutineNavigation />}>
     <Header title="Routine Details" />
     <View style={[s.card, { backgroundColor: '#E3F0DD', marginBottom: 18, gap: 7 }]}>
-      <Text style={[s.label, { color: '#2C7A4B', fontSize: 11 }]}>{routine.name.toUpperCase()}</Text>
-      <Text style={[s.heading, { fontSize: 23 }]}>{routine.subtitle || routine.name}</Text>
-      <Text style={s.muted}>{assigned} · {repeatDays(routine.days)} at {formatClock(routine.time)} · {duration} min</Text>
-      <Text style={s.label}>{routine.points ?? 10} points for completing this routine</Text>
+      <AppText style={[s.label, { color: '#2C7A4B', fontSize: 11 }]}>{routine.name.toUpperCase()}</AppText>
+      <AppText style={[s.heading, { fontSize: 23 }]}>{routine.subtitle || routine.name}</AppText>
+      <AppText style={s.muted}>{assigned} · {repeatDays(routine.days)} at {formatClock(routine.time)} · {duration} min</AppText>
+      <AppText style={s.label}>{routine.points ?? 10} points for completing this routine</AppText>
     </View>
     <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 9 }}>
-      <Text style={s.heading}>Progress</Text><Text style={[s.label, { color: '#2C7A4B' }]}>{done} of {routine.steps.length} steps</Text>
+      <AppText style={s.heading}>Progress</AppText><AppText style={[s.label, { color: '#2C7A4B' }]}>{done} of {routine.steps.length} steps</AppText>
     </View>
     <ProgressBar percent={routine.steps.length ? done / routine.steps.length * 100 : 0} />
     <View style={[s.card, { marginTop: 20, marginBottom: 24 }]}>
-      <Text style={[s.heading, { marginBottom: 8 }]}>Steps</Text>
+      <AppText style={[s.heading, { marginBottom: 8 }]}>Steps</AppText>
       {routine.steps.map((step, index) => <Pressable key={step.id} accessibilityRole="checkbox"
         accessibilityLabel={'Complete step: ' + step.title} accessibilityState={{ checked: step.completed, disabled: busy || !scheduled }}
         disabled={busy || !scheduled} onPress={() => void toggle(step.id, step.completed)}
         style={{ flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 48 }}>
         <RoundCheck checked={step.completed} />
-        <Text style={[s.body, { flex: 1 }, step.completed ? { textDecorationLine: 'line-through', color: '#557085' } : null]}>{index + 1}. {step.title}</Text>
+        <AppText style={[s.body, { flex: 1 }, step.completed ? { textDecorationLine: 'line-through', color: '#557085' } : null]}>{index + 1}. {step.title}</AppText>
       </Pressable>)}
     </View>
-    {!scheduled ? <Text style={[s.muted, { marginBottom: 12 }]}>This routine is not scheduled for today. You can still view and edit it.</Text> : null}
+    {!scheduled ? <AppText style={[s.muted, { marginBottom: 12 }]}>This routine is not scheduled for today. You can still view and edit it.</AppText> : null}
     <View style={{ gap: 12 }}>
       <FormError message={error || loadError} />
       <RoutineAction label={complete ? 'Routine complete for today' : done ? 'Continue Routine' : 'Start Routine'} disabled={busy || !scheduled || complete}
@@ -85,12 +86,12 @@ export default function RoutineDetailScreen({ routineId, childView = false }: { 
           <View style={{ flex: 1 }}><RoutineAction label="Delete" secondary danger disabled={busy} onPress={() => setDeleting(true)} /></View>
         </View>
         <RoutineAction label="Reuse Routine" secondary disabled={busy} onPress={() => void duplicate()} />
-        <Text style={s.muted}>Progress is saved for today. Kept steps keep their saved progress when edited.</Text>
+        <AppText style={s.muted}>Progress is saved for today. Kept steps keep their saved progress when edited.</AppText>
       </> : null}
     </View>
     <RoutineModal visible={deleting} title="Delete this routine?" onClose={() => { if (!busy) setDeleting(false); }}>
       <View style={{ gap: 16 }}>
-        <Text style={s.body}>This removes {routine.name}, its steps, and its saved progress. This cannot be undone.</Text>
+        <AppText style={s.body}>This removes {routine.name}, its steps, and its saved progress. This cannot be undone.</AppText>
         <RoutineAction label={busy ? 'Deleting…' : 'Delete Routine'} secondary danger disabled={busy} onPress={() => void remove()} />
         <RoutineAction label="Cancel" secondary disabled={busy} onPress={() => setDeleting(false)} />
       </View>

@@ -1,6 +1,7 @@
+import { AppText } from '@/components/app-text';
 import { Redirect, useRouter, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { Image, Text, View, ActivityIndicator } from "react-native";
+import { Image, View, ActivityIndicator } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import Svg, { Circle, Path, SvgXml } from "react-native-svg";
 import { dashboardArt } from "@assets/illustration";
@@ -32,7 +33,7 @@ export default function TaskCompleteScreen({ taskId: propsTaskId, childView = fa
   const [uploading, setUploading] = useState(false);
   const [uploaded, setUploaded] = useState(false);
 
-  if (loading) return <Screen><Text>Loading…</Text></Screen>;
+  if (loading) return <Screen><AppText>Loading…</AppText></Screen>;
   const childHome = child ? `/child?id=${child.id}` : "/home";
   if (!task || !done.has(completionKey(taskId!, today))) {
     return <Redirect href={childView ? childHome : "/tasks"} />;
@@ -116,8 +117,8 @@ export default function TaskCompleteScreen({ taskId: propsTaskId, childView = fa
             <Path d="M48 78 L68 98 L108 55" stroke="white" strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" fill="none" />
           </Svg>
 
-          <Text className="mt-3 text-center font-strong text-[26px] text-ink">Nice job!</Text>
-          <Text className="mt-1 text-center font-body text-[15px] text-ink">{task.title} is complete.</Text>
+          <AppText className="mt-3 text-center font-strong text-[26px] text-ink">Nice job!</AppText>
+          <AppText className="mt-1 text-center font-body text-[15px] text-ink">{task.title} is complete.</AppText>
 
           {requiresPhoto ? (
             <View className="mt-4 items-center w-full px-6">
@@ -127,22 +128,22 @@ export default function TaskCompleteScreen({ taskId: propsTaskId, childView = fa
                   {uploading ? (
                     <ActivityIndicator color="#65A878" />
                   ) : uploaded ? (
-                    <Text className="font-strong text-[14px] text-[#65A878]">✓ Photo attached!</Text>
+                    <AppText className="font-strong text-[14px] text-[#65A878]">✓ Photo attached!</AppText>
                   ) : null}
                 </View>
               ) : (
                 <View className="rounded-xl bg-[#E8F1F2] p-3 border border-[#B3D4D8] items-center w-full">
-                  <Text className="font-strong text-[14px] text-[#2C5E69]"> Your parent asked for a picture</Text>
-                  <Text className="mt-1 text-center font-body text-[12px] text-gray-500">
+                  <AppText className="font-strong text-[14px] text-[#2C5E69]"> Your parent asked for a picture</AppText>
+                  <AppText className="mt-1 text-center font-body text-[12px] text-gray-500">
                     Upload a picture to confirm task completion.
-                  </Text>
+                  </AppText>
                 </View>
               )}
             </View>
           ) : (
             <View className="mt-4 flex-row items-center gap-2 rounded-full px-4 py-2" style={{ backgroundColor: "#FFF1B8" }}>
               <SvgXml xml={dashboardArt.star} />
-              <Text className="font-strong text-[14px] text-ink">{task.points} points</Text>
+              <AppText className="font-strong text-[14px] text-ink">{task.points} points</AppText>
             </View>
           )}
         </View>
