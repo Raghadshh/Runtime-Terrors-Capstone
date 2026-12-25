@@ -1,13 +1,6 @@
+import { AppText } from '@/components/app-text';
 import { type ReactNode, useState } from 'react';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useAppTheme } from '../themes/ThemeProvider';
 import { colors, fonts } from './theme';
@@ -38,9 +31,9 @@ export function AccountButton({ label, onPress, kind = 'primary', disabled = fal
         (pressed || disabled) && styles.pressed,
       ]}
     >
-      <Text style={[styles.buttonText, secondary ? styles.secondaryText : [styles.primaryText, { color: palette.accentText }]]}>
+      <AppText style={[styles.buttonText, secondary ? styles.secondaryText : [styles.primaryText, { color: palette.accentText }]]}>
         {label}
-      </Text>
+      </AppText>
     </Pressable>
   );
 }
@@ -67,23 +60,23 @@ export function AccountScreen({ subtitle, children, primary, secondary, footer, 
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.brand}>
-          <Text style={styles.logo}>
-            Remind<Text style={[styles.logoGreen, { color: palette.accent }]}>ME</Text>
-          </Text>
-          <Text style={styles.subtitle}>{subtitle}</Text>
+          <AppText style={styles.logo}>
+            Remind<AppText style={[styles.logoGreen, { color: palette.accent }]}>ME</AppText>
+          </AppText>
+          <AppText style={styles.subtitle}>{subtitle}</AppText>
         </View>
 
         <View style={styles.fields}>{children}</View>
 
         <View style={styles.bottom}>
-          {notice ? <Text style={styles.notice}>{notice}</Text> : null}
+          {notice ? <AppText style={styles.notice}>{notice}</AppText> : null}
           <AccountButton {...primary} />
           <AccountButton {...secondary} kind="secondary" />
           {footer ? onFooterPress ? (
             <Pressable accessibilityRole="button" accessibilityLabel={footer} onPress={onFooterPress} hitSlop={10}>
-              <Text style={styles.footer}>{footer}</Text>
+              <AppText style={styles.footer}>{footer}</AppText>
             </Pressable>
-          ) : <Text style={styles.footer}>{footer}</Text> : null}
+          ) : <AppText style={styles.footer}>{footer}</AppText> : null}
         </View>
       </ScrollView>
     </KeyboardAvoidingView>

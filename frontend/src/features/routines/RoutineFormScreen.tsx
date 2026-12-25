@@ -1,6 +1,7 @@
+import { AppText } from '@/components/app-text';
 import { useState, useEffect } from 'react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { randomUUID } from 'expo-crypto';
 import { Screen, FormError } from '@/components/screen';
 import { Header } from '@/components/header';
@@ -29,7 +30,7 @@ export default function RoutineFormScreen({ routineId, templateId: propTemplateI
     return (
       <Screen>
         <Header title="Edit Routine" />
-        <Text style={s.body}>{loading ? 'Loading routine…' : 'This routine was not found.'}</Text>
+        <AppText style={s.body}>{loading ? 'Loading routine…' : 'This routine was not found.'}</AppText>
       </Screen>
     );
   }
@@ -158,29 +159,29 @@ function RoutineForm({ routineId, templateId, initial }: { routineId?: string; t
         <RoutineField label="Routine name" value={draft.name} maxLength={100} placeholder="e.g. Morning Routine" onChangeText={name => change({ name })} />
 
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Text style={s.heading}>Steps</Text>
-          <Text style={s.muted}>Use arrows to reorder</Text>
+          <AppText style={s.heading}>Steps</AppText>
+          <AppText style={s.muted}>Use arrows to reorder</AppText>
         </View>
 
         {draft.steps.map((step, index) => (
           <View key={step.id} style={[s.card, { borderWidth: 1, borderColor: '#C5D8E4', borderRadius: 14, flexDirection: 'row', alignItems: 'center', padding: 8, gap: 5 }]}>
             <View style={{ width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: '#E3F0DD' }}>
-              <Text style={s.label}>{index + 1}</Text>
+              <AppText style={s.label}>{index + 1}</AppText>
             </View>
             <Pressable accessibilityRole="button" accessibilityLabel={'Edit step: ' + step.title} onPress={() => editStep(step)} style={{ flex: 1, minHeight: 48, justifyContent: 'center' }}>
-              <Text style={s.label}>{step.title}</Text>
-              <Text style={s.muted}>{step.minutes} min</Text>
+              <AppText style={s.label}>{step.title}</AppText>
+              <AppText style={s.muted}>{step.minutes} min</AppText>
             </Pressable>
             <View style={{ flexDirection: 'row' }}>
               <Pressable accessibilityRole="button" accessibilityLabel={'Move up: ' + step.title} disabled={index === 0} style={[s.link, { opacity: index === 0 ? 0.3 : 1 }]} onPress={() => change({ steps: moveStep(draft.steps, index, -1) })}>
-                <Text style={s.body}>↑</Text>
+                <AppText style={s.body}>↑</AppText>
               </Pressable>
               <Pressable accessibilityRole="button" accessibilityLabel={'Move down: ' + step.title} disabled={index === draft.steps.length - 1} style={[s.link, { opacity: index === draft.steps.length - 1 ? 0.3 : 1 }]} onPress={() => change({ steps: moveStep(draft.steps, index, 1) })}>
-                <Text style={s.body}>↓</Text>
+                <AppText style={s.body}>↓</AppText>
               </Pressable>
             </View>
             <Pressable accessibilityRole="button" accessibilityLabel={'Remove step: ' + step.title} style={s.link} onPress={() => change({ steps: draft.steps.filter(item => item.id !== step.id) })}>
-              <Text style={[s.body, { fontSize: 23 }]}>×</Text>
+              <AppText style={[s.body, { fontSize: 23 }]}>×</AppText>
             </Pressable>
           </View>
         ))}
@@ -188,9 +189,9 @@ function RoutineForm({ routineId, templateId, initial }: { routineId?: string; t
         <RoutineAction label="+ Add Step" tint="#DDECF4" secondary disabled={draft.steps.length >= 50} onPress={() => editStep()} />
 
         <RoutineField label="Points for completing this routine" value={pointsText} keyboardType="number-pad" maxLength={4} onChangeText={setPointsText} />
-        <Text style={s.muted}>Earn these points once all steps are finished for the day.</Text>
+        <AppText style={s.muted}>Earn these points once all steps are finished for the day.</AppText>
 
-        <Text style={s.label}>Repeat on</Text>
+        <AppText style={s.label}>Repeat on</AppText>
         <View style={{ flexDirection: 'row', gap: 6 }}>
           {weekdays.map((day, index) => {
             const selected = draft.days.includes(index);
@@ -212,19 +213,19 @@ function RoutineForm({ routineId, templateId, initial }: { routineId?: string; t
                   borderColor: selected ? '#65A878' : '#C5D8E4',
                 }}
               >
-                <Text style={[s.label, { color: selected ? 'white' : '#294A60' }]}>{day[0]}</Text>
+                <AppText style={[s.label, { color: selected ? 'white' : '#294A60' }]}>{day[0]}</AppText>
               </Pressable>
             );
           })}
         </View>
 
         <Pressable accessibilityRole="button" accessibilityLabel="Edit schedule and description" style={s.link} onPress={() => setScheduling(true)}>
-          <Text style={s.muted}>
+          <AppText style={s.muted}>
             Starts at {validRoutineTime(draft.time) ? formatClock(draft.time) : 'choose a time'} · Edit schedule and description
-          </Text>
+          </AppText>
         </Pressable>
 
-        <Text style={s.label}>{parent ? 'Assign to' : 'For you'}</Text>
+        <AppText style={s.label}>{parent ? 'Assign to' : 'For you'}</AppText>
         {parent ? (
           <View style={{ gap: 8 }}>
             {children.map(profile => (
@@ -236,13 +237,13 @@ function RoutineForm({ routineId, templateId, initial }: { routineId?: string; t
                 style={[s.card, { flexDirection: 'row', gap: 12, alignItems: 'center', borderWidth: 1.5, borderColor: draft.childId === profile.id ? '#65A878' : '#C5D8E4' }]}
               >
                 <RoundCheck checked={draft.childId === profile.id} />
-                <Text style={s.body}>{profile.name}</Text>
+                <AppText style={s.body}>{profile.name}</AppText>
               </Pressable>
             ))}
             {!children.length ? <RoutineAction label="Add child profile" secondary onPress={() => router.push('/child-profile')} /> : null}
           </View>
         ) : (
-          <Text style={s.muted}>This routine belongs to your independent profile.</Text>
+          <AppText style={s.muted}>This routine belongs to your independent profile.</AppText>
         )}
       </View>
 

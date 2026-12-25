@@ -1,5 +1,6 @@
+import { AppText } from '@/components/app-text';
 import { useRef, useState } from 'react';
-import { Modal, Text, View } from 'react-native';
+import { Modal, View } from 'react-native';
 import { randomUUID } from 'expo-crypto';
 import { Button } from '@/components/button';
 import { FormError } from '@/components/screen';
@@ -41,13 +42,13 @@ export function RedeemRewardButton({ reward }: { reward: Reward }) {
   return <View className="px-4 pb-3">
     <Button label={`Redeem ${reward.name} · ${reward.points} points`} disabled={disabled}
       onPress={() => { setReceipt(null); setVisible(true); }} />
-    {receipt ? <Text accessibilityRole="alert" className="mt-2 font-body text-[13px] text-sprout">{receipt}</Text> : null}
+    {receipt ? <AppText accessibilityRole="alert" className="mt-2 font-body text-[13px] text-sprout">{receipt}</AppText> : null}
     <Modal visible={visible} transparent animationType="fade" onRequestClose={() => { if (!busy) setVisible(false); }}>
       <View className="flex-1 justify-center bg-[#294A6070] p-6">
         <View className="gap-4 rounded-[24px] bg-white p-6">
-          <Text className="font-strong text-[20px] text-ink">Redeem reward?</Text>
-          <Text className="font-body text-[15px] text-ink">{reward.name} costs {reward.points} points.</Text>
-          <Text className="font-body text-[13px] text-mist">Your balance is {balance} points. The cost will be deducted when you confirm.</Text>
+          <AppText className="font-strong text-[20px] text-ink">Redeem reward?</AppText>
+          <AppText className="font-body text-[15px] text-ink">{reward.name} costs {reward.points} points.</AppText>
+          <AppText className="font-body text-[13px] text-mist">Your balance is {balance} points. The cost will be deducted when you confirm.</AppText>
           <FormError message={error} />
           <Button label={busy ? 'Redeeming…' : 'Confirm Redeem'} disabled={busy} onPress={() => void confirm()} />
           <Button label="Cancel" variant="secondary" disabled={busy} onPress={() => setVisible(false)} />

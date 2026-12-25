@@ -1,3 +1,4 @@
+import { AppText } from '@/components/app-text';
 /**
  * F1 task details: what, when, repeat and reminder info, mark done for today (R9), edit and delete (R5).
  * Shows F14's countdown timer for the task's F15 duration.
@@ -6,7 +7,7 @@
  */
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Alert, Platform, Pressable, Text, View } from "react-native";
+import { Alert, Platform, Pressable, View } from "react-native";
 
 import { Button } from "@/components/button";
 import {
@@ -94,9 +95,9 @@ export default function TaskDetailScreen({
     return (
       <Screen>
         <Header title="Task" />
-        <Text className="font-body text-[15px] text-ink">
+        <AppText className="font-body text-[15px] text-ink">
           This task was not found. It may have been deleted.
-        </Text>
+        </AppText>
       </Screen>
     );
   }
@@ -190,29 +191,29 @@ export default function TaskDetailScreen({
         </View>
 
         <View className="flex-1">
-          <Text className="font-strong text-[11px] uppercase text-mist">
+          <AppText className="font-strong text-[11px] uppercase text-mist">
             {task.category || "Task"}
-          </Text>
+          </AppText>
 
-          <Text className="font-strong text-[22px] text-ink">
+          <AppText className="font-strong text-[22px] text-ink">
             {task.title}
-          </Text>
+          </AppText>
 
           {task.description ? (
-            <Text className="mt-1 font-body text-[14px] text-ink">
+            <AppText className="mt-1 font-body text-[14px] text-ink">
               {task.description}
-            </Text>
+            </AppText>
           ) : null}
 
-          <Text className="mt-1 font-strong text-[12px] text-ink">
+          <AppText className="mt-1 font-strong text-[12px] text-ink">
             {childName ? `Assigned to ${childName}` : "For you"}
-          </Text>
+          </AppText>
         </View>
       </View>
 
-      <Text className="mb-2 mt-4 font-strong text-[16px] text-ink">
+      <AppText className="mb-2 mt-4 font-strong text-[16px] text-ink">
         Task information
-      </Text>
+      </AppText>
 
       <Card>
         <InfoRow
@@ -247,30 +248,30 @@ export default function TaskDetailScreen({
         />
       </Card>
 
-      <Text className="mb-2 mt-4 font-strong text-[16px] text-ink">
+      <AppText className="mb-2 mt-4 font-strong text-[16px] text-ink">
         Reminder
-      </Text>
+      </AppText>
 
       <View
         className="flex-row items-center gap-3 rounded-[18px] p-3"
         style={{ backgroundColor: "#DDECF4" }}
       >
         <BellIcon />
-        <Text className="flex-1 font-body text-[14px] text-ink">
+        <AppText className="flex-1 font-body text-[14px] text-ink">
           {reminderSummary(
             task.reminderEnabled,
             task.reminderOffset,
             task.time,
           )}
-        </Text>
+        </AppText>
       </View>
 
       {/* F9 checklist: both parents and children can toggle steps. */}
       {steps.length > 0 ? (
         <View className="mt-4">
-          <Text className="mb-2 font-strong text-[12px] text-[#40566B]">
+          <AppText className="mb-2 font-strong text-[12px] text-[#40566B]">
             Steps
-          </Text>
+          </AppText>
 
           <View
             className="rounded-[14px] px-3 py-2"
@@ -304,7 +305,7 @@ export default function TaskDetailScreen({
                     }}
                   >
                     {step.completed ? (
-                      <Text
+                      <AppText
                         style={{
                           color: "#FFFFFF",
                           fontSize: 11,
@@ -313,11 +314,11 @@ export default function TaskDetailScreen({
                         }}
                       >
                         ✓
-                      </Text>
+                      </AppText>
                     ) : null}
                   </View>
 
-                  <Text
+                  <AppText
                     className="flex-1 font-body text-[12px] text-[#40566B]"
                     style={{
                       textDecorationLine: step.completed
@@ -326,12 +327,12 @@ export default function TaskDetailScreen({
                     }}
                   >
                     {step.title}
-                  </Text>
+                  </AppText>
 
                   {isSaving ? (
-                    <Text className="font-body text-[10px] text-mist">
+                    <AppText className="font-body text-[10px] text-mist">
                       Saving...
-                    </Text>
+                    </AppText>
                   ) : null}
                 </Pressable>
               );
@@ -340,12 +341,12 @@ export default function TaskDetailScreen({
         </View>
       ) : !childView ? (
         <View className="mt-4">
-          <Text className="mb-2 font-strong text-[12px] text-[#40566B]">
+          <AppText className="mb-2 font-strong text-[12px] text-[#40566B]">
             Steps
-          </Text>
-          <Text className="font-body text-[12px] text-mist">
+          </AppText>
+          <AppText className="font-body text-[12px] text-mist">
             Add steps using Break Down Task.
-          </Text>
+          </AppText>
         </View>
       ) : null}
 
@@ -375,11 +376,11 @@ export default function TaskDetailScreen({
         />
 
         {!happensToday ? (
-          <Text className="mt-2 text-center font-body text-[13px] text-mist">
+          <AppText className="mt-2 text-center font-body text-[13px] text-mist">
             {next
               ? `Available to complete on ${formatLongDate(next)}.`
               : "This task has no upcoming scheduled days."}
-          </Text>
+          </AppText>
         ) : null}
       </View>
 
@@ -390,9 +391,9 @@ export default function TaskDetailScreen({
           className="mt-3 items-center rounded-[14px] py-3"
           style={{ backgroundColor: "#DDECF4" }}
         >
-          <Text className="font-strong text-[14px] text-ink">
+          <AppText className="font-strong text-[14px] text-ink">
             Break Down Task
-          </Text>
+          </AppText>
         </Pressable>
       ) : null}
 
@@ -404,9 +405,9 @@ export default function TaskDetailScreen({
             className="flex-1 items-center rounded-[12px] py-3"
             style={{ backgroundColor: "#FFF1B8" }}
           >
-            <Text className="font-strong text-[14px] text-ink">
+            <AppText className="font-strong text-[14px] text-ink">
               Edit Task
-            </Text>
+            </AppText>
           </Pressable>
 
           <Pressable
@@ -415,18 +416,18 @@ export default function TaskDetailScreen({
             className="flex-1 items-center rounded-[12px] py-3"
             style={{ backgroundColor: "#FFF1B8" }}
           >
-            <Text className="font-strong text-[14px] text-[#9C3D48]">
+            <AppText className="font-strong text-[14px] text-[#9C3D48]">
               Delete Task
-            </Text>
+            </AppText>
           </Pressable>
         </View>
       ) : null}
 
       <FormError message={error} />
 
-      <Text className="mb-3 mt-6 font-strong text-[17px] text-ink">
+      <AppText className="mb-3 mt-6 font-strong text-[17px] text-ink">
         Timer
-      </Text>
+      </AppText>
 
       <CircularTimer timer={timer} size={180} />
 
@@ -449,12 +450,12 @@ function InfoRow({
   return (
     <View className="flex-row items-center gap-2 py-2">
       {icon}
-      <Text className="flex-1 font-strong text-[13px] text-ink">
+      <AppText className="flex-1 font-strong text-[13px] text-ink">
         {label}
-      </Text>
-      <Text className="max-w-[55%] text-right font-body text-[13px] text-ink">
+      </AppText>
+      <AppText className="max-w-[55%] text-right font-body text-[13px] text-ink">
         {value}
-      </Text>
+      </AppText>
     </View>
   );
 }

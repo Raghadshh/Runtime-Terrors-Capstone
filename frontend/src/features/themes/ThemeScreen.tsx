@@ -1,5 +1,6 @@
+import { AppText } from '@/components/app-text';
 import { useEffect, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { Button } from '@/components/button';
 import { Header } from '@/components/header';
 import { Pip } from '@/components/pip';
@@ -27,8 +28,8 @@ export default function ThemeScreen() {
 
   return <Screen bottomBar={<DashboardTabBar activeIndex={4} />}>
     <Header title="Personalize" />
-    <Text className="font-strong text-[20px] text-ink">Choose a theme</Text>
-    <Text className="mb-6 mt-1 font-body text-[14px] text-mist">Pick colours that feel calm and comfortable.</Text>
+    <AppText className="font-strong text-[20px] text-ink">Choose a theme</AppText>
+    <AppText className="mb-6 mt-1 font-body text-[14px] text-mist">Pick colours that feel calm and comfortable.</AppText>
     <View className="flex-row flex-wrap justify-between gap-y-4">
       {themeIds.map(id => <Pressable key={id} accessibilityRole="radio" accessibilityLabel={themes[id].name}
         accessibilityState={{ selected: choice === id, disabled: loading || saving }} disabled={loading || saving}
@@ -37,15 +38,15 @@ export default function ThemeScreen() {
         <View style={{ height: 110, alignItems: 'center', justifyContent: 'center', backgroundColor: themes[id].background, borderRadius: 14 }}>
           <Pip variant="home" themeId={id} thumbnail />
         </View>
-        <Text className="mt-3 font-strong text-[15px] text-ink">{themes[id].name}</Text>
-        <Text className="mt-1 font-body text-[12px] text-mist">{choice === id ? 'Selected ✓' : themes[id].buddy}</Text>
+        <AppText className="mt-3 font-strong text-[15px] text-ink">{themes[id].name}</AppText>
+        <AppText className="mt-1 font-body text-[12px] text-mist">{choice === id ? 'Selected ✓' : themes[id].buddy}</AppText>
       </Pressable>)}
     </View>
     <View className="h-6" />
-    {loading ? <Text className="mb-3 font-body text-mist">Loading your theme…</Text> : null}
-    {loadError ? <Text accessibilityRole="alert" className="mb-3 font-body text-ink">{loadError}</Text> : null}
-    {message ? <Text accessibilityRole="alert" className="mb-3 text-center font-body text-ink">{message}</Text> : null}
+    {loading ? <AppText className="mb-3 font-body text-mist">Loading your theme…</AppText> : null}
+    {loadError ? <AppText accessibilityRole="alert" className="mb-3 font-body text-ink">{loadError}</AppText> : null}
+    {message ? <AppText accessibilityRole="alert" className="mb-3 text-center font-body text-ink">{message}</AppText> : null}
     <Button label={saving ? 'Applying…' : 'Apply Theme'} onPress={apply} disabled={loading || saving} />
-    <Text className="my-4 text-center font-body text-[12px] text-mist">You can change this anytime in Profile.</Text>
+    <AppText className="my-4 text-center font-body text-[12px] text-mist">You can change this anytime in Profile.</AppText>
   </Screen>;
 }

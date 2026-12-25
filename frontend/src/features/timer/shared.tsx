@@ -1,6 +1,7 @@
 import React from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View, type TextProps } from "react-native";
 import Svg, { Circle, Path, Rect } from "react-native-svg";
+import { AppText } from "@/components/app-text";
 import type { Task } from "@/lib/types";
 
 export { type Task };
@@ -26,7 +27,7 @@ export const FONTS = {
   800: "Nunito_800ExtraBold",
 };
 
-type TxtProps = React.ComponentProps<typeof Text> & {
+type TxtProps = TextProps & {
   w?: 400 | 500 | 600 | 700 | 800;
   size?: number;
   color?: string;
@@ -40,7 +41,7 @@ export function Txt({
   ...rest
 }: TxtProps) {
   return (
-    <Text
+    <AppText
       {...rest}
       style={[{ fontFamily: FONTS[w], fontSize: size, color }, style]}
     />

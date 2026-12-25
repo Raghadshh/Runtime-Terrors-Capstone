@@ -1,6 +1,7 @@
+import { AppText } from '@/components/app-text';
 //Focus mode view - F3 - R16 - FigmaWireframe: 30
 import React from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { Screen } from '@/components/screen';
 import { Header } from '@/components/header';
@@ -33,8 +34,8 @@ export function FocusModeView({
     <Screen>
       <Header title="Focus Timer" />
       <View style={{ alignItems: 'center', gap: 16, marginTop: 10 }}>
-        <Text style={[s.heading, { fontSize: 22, textAlign: 'center' }]}>{step.title}</Text>
-        <Text style={[s.muted, { textAlign: 'center' }]}>{step.minutes} minute focus session</Text>
+        <AppText style={[s.heading, { fontSize: 22, textAlign: 'center' }]}>{step.title}</AppText>
+        <AppText style={[s.muted, { textAlign: 'center' }]}>{step.minutes} minute focus session</AppText>
 
         <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center', marginVertical: 10 }}>
           <Svg width={size} height={size} style={{ transform: [{ rotate: '-90deg' }] }}>
@@ -52,10 +53,10 @@ export function FocusModeView({
             />
           </Svg>
           <View style={{ position: 'absolute', alignItems: 'center', justifyContent: 'center' }}>
-            <Text style={[s.heading, { fontSize: 38, fontVariant: ['tabular-nums'], color: '#2E3B4E' }]}>
+            <AppText style={[s.heading, { fontSize: 38, fontVariant: ['tabular-nums'], color: '#2E3B4E' }]}>
               {formatClock(timer.remainingSeconds)}
-            </Text>
-            <Text style={[s.muted, { fontSize: 12 }]}>remaining</Text>
+            </AppText>
+            <AppText style={[s.muted, { fontSize: 12 }]}>remaining</AppText>
           </View>
         </View>
 
@@ -76,8 +77,8 @@ export function FocusModeView({
         </View>
 
         <View style={{ backgroundColor: '#E3F0DD', padding: 16, borderRadius: 14, width: '100%', alignItems: 'center', marginTop: 10 }}>
-          <Text style={[s.label, { color: '#2C7A4B', textAlign: 'center' }]}>Stay with this one step.</Text>
-          <Text style={[s.muted, { textAlign: 'center', marginTop: 4 }]}>You can pause whenever you need.</Text>
+          <AppText style={[s.label, { color: '#2C7A4B', textAlign: 'center' }]}>Stay with this one step.</AppText>
+          <AppText style={[s.muted, { textAlign: 'center', marginTop: 4 }]}>You can pause whenever you need.</AppText>
         </View>
 
         <View style={{ width: '100%', marginTop: 20 }}>

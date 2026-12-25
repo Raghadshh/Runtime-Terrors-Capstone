@@ -1,7 +1,8 @@
 /**
  * Full width action button, Primary is leaf green, secondary is an outlined cream button, quiet is text only.
  */
-import { Pressable, Text } from "react-native";
+import { Pressable } from "react-native";
+import { AppText } from "./app-text";
 
 interface ButtonProps {
   label: string;
@@ -25,7 +26,7 @@ export function Button({ label, onPress, variant = "primary", disabled = false }
       onPress={onPress}
       className={`h-14 w-full items-center justify-center rounded-[20px] ${shell} ${disabled ? "opacity-50" : "active:opacity-80"}`}
     >
-      <Text className={`font-brand text-[18px] ${ink}`}>{label}</Text>
+      <AppText className={`font-brand text-[18px] ${ink}`}>{label}</AppText>
     </Pressable>
   );
 }

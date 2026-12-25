@@ -1,9 +1,10 @@
 /**
  * Horizontal progress bar and circular percent ring. Widths are fixed Tailwind classes so the fill can be themed.
  */
-import { Text, View } from "react-native";
-import { useAppTheme } from "../../features/themes/ThemeProvider";
+import { View } from "react-native";
 import Svg, { Circle } from "react-native-svg";
+import { useAppTheme } from "../../features/themes/ThemeProvider";
+import { AppText } from "./app-text";
 
 interface ProgressBarProps {
   percent: number;
@@ -76,7 +77,7 @@ export function ProgressRing({ percent }: { percent: number }) {
           originY={size / 2}
         />
       </Svg>
-      <Text className="absolute font-strong text-[20px] text-ink">{clamped}%</Text>
+      <AppText className="absolute font-strong text-[20px] text-ink">{clamped}%</AppText>
     </View>
   );
 }

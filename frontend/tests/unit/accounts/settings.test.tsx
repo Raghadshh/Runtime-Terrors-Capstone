@@ -5,6 +5,7 @@ import { ParentProfileScreen } from '../../../src/features/accounts/ProfileScree
 const mockPush = jest.fn(), mockReplace = jest.fn(), mockBack = jest.fn();
 const mockSave = jest.fn(), mockSignOut = jest.fn();
 let mockRole = 'parent';
+
 jest.mock('expo-router', () => ({
   router: { push: (...args: unknown[]) => mockPush(...args), replace: (...args: unknown[]) => mockReplace(...args), back: () => mockBack() },
   useRouter: () => ({ push: mockPush, replace: mockReplace, back: mockBack }),
@@ -14,8 +15,29 @@ jest.mock('../../../src/features/accounts/AccountsContext', () => ({ useAccounts
   role: mockRole, fullName: 'Jamie Smith', preferredName: 'Jamie',
   children: [{ id: 'c1', name: 'Alex', age: 8 }], signOut: mockSignOut, saveAdultProfile: mockSave,
 }) }));
+jest.mock('../../../src/features/accessibility/AccessibilityProvider', () => ({
+  useAccessibility: () => ({
+    preferences: {
+      textSize: 'standard',
+      highContrast: false,
+      reduceMotion: false,
+      quietMode: false,
+    },
+    textScale: 1.0,
+    loading: false,
+    loadError: null,
+    savePreferences: jest.fn(),
+    refreshPreferences: jest.fn(),
+  }),
+}));
 jest.mock('@/lib/dashboard', () => ({ useRemind: () => ({ syncNote: null }) }));
-beforeEach(() => { jest.clearAllMocks(); mockRole = 'parent'; mockSave.mockResolvedValue(undefined); mockSignOut.mockResolvedValue(undefined); });
+
+beforeEach(() => {
+  jest.clearAllMocks();
+  mockRole = 'parent';
+  mockSave.mockResolvedValue(undefined);
+  mockSignOut.mockResolvedValue(undefined);
+});
 
 test('settings shows the profile summary and available settings in Screen 32 sections', async () => {
   await render(<SettingsScreen />);
@@ -23,13 +45,17 @@ test('settings shows the profile summary and available settings in Screen 32 sec
   expect(screen.getByText('Jamie')).toBeTruthy();
   expect(screen.getByText('Parent / Caregiver')).toBeTruthy();
   expect(screen.getByText('Preferences')).toBeTruthy();
+  expect(screen.getByText('Accessibility')).toBeTruthy();
+  expect(screen.getByText('Standard text')).toBeTruthy();
   expect(screen.getByText('Cream Garden')).toBeTruthy();
   expect(screen.getByText('Family & account')).toBeTruthy();
   expect(screen.getByText('Alex')).toBeTruthy();
   expect(screen.queryByLabelText('Your name')).toBeNull();
-  for (const label of ['Accessibility', 'Notifications', 'Help & support']) expect(screen.queryByText(label)).toBeNull();
+  for (const label of ['Notifications', 'Help & support']) expect(screen.queryByText(label)).toBeNull();
   await fireEvent.press(screen.getByRole('button', { name: 'Manage profile' }));
   expect(mockPush).toHaveBeenCalledWith('/parent-profile?edit=1');
+  await fireEvent.press(screen.getByRole('button', { name: 'Accessibility' }));
+  expect(mockPush).toHaveBeenCalledWith('/accessibility');
   await fireEvent.press(screen.getByRole('button', { name: 'Theme' }));
   expect(mockPush).toHaveBeenCalledWith('/themes');
   await fireEvent.press(screen.getByRole('button', { name: 'Child profiles' }));

@@ -1,14 +1,9 @@
+import { AppText } from '@/components/app-text';
 
 import { useEffect, useState } from "react";
 import * as Crypto from "expo-crypto";
 import { useRouter } from "expo-router";
-import {
-  Pressable,
-  Text,
-  TextInput,
-  View,
-  ScrollView,
-} from "react-native";
+import { Pressable, TextInput, View, ScrollView } from "react-native";
 
 import { Header } from "@/components/header";
 import { FormError, Screen } from "@/components/screen";
@@ -140,9 +135,9 @@ export default function TaskBreakdownScreen({
     return (
       <Screen>
         <Header title="Break Down Task" />
-        <Text className="font-body text-[15px] text-ink">
+        <AppText className="font-body text-[15px] text-ink">
           This task could not be found. Go back and open it again.
-        </Text>
+        </AppText>
       </Screen>
     );
   }
@@ -172,28 +167,28 @@ export default function TaskBreakdownScreen({
             className="h-[60px] w-[60px] items-center justify-center rounded-[12px]"
             style={{ backgroundColor: "#FFD66B" }}
           >
-            <Text style={{ fontSize: 29 }}>✎</Text>
+            <AppText style={{ fontSize: 29 }}>✎</AppText>
           </View>
 
           <View className="flex-1">
-            <Text className="font-strong text-[11px] tracking-wider text-mist">
+            <AppText className="font-strong text-[11px] tracking-wider text-mist">
               TASK
-            </Text>
-            <Text className="mt-1 font-strong text-[21px] text-ink">
+            </AppText>
+            <AppText className="mt-1 font-strong text-[21px] text-ink">
               {task.title}
-            </Text>
-            <Text className="mt-1 font-body text-[12px] text-ink">
+            </AppText>
+            <AppText className="mt-1 font-body text-[12px] text-ink">
               {encouragement}
-            </Text>
+            </AppText>
           </View>
         </View>
 
         <View className="mb-3 mt-6 flex-row items-center justify-between">
-          <Text className="font-strong text-[14px] text-ink">Steps</Text>
+          <AppText className="font-strong text-[14px] text-ink">Steps</AppText>
           {steps.length > 0 ? (
-            <Text className="font-body text-[12px] text-mist">
+            <AppText className="font-body text-[12px] text-mist">
               {completed} of {steps.length} complete
-            </Text>
+            </AppText>
           ) : null}
         </View>
 
@@ -229,7 +224,7 @@ export default function TaskBreakdownScreen({
                     }}
                   >
                     {step.completed ? (
-                      <Text style={{ color: "#FFFFFF", fontSize: 13 }}>✓</Text>
+                      <AppText style={{ color: "#FFFFFF", fontSize: 13 }}>✓</AppText>
                     ) : null}
                   </View>
 
@@ -239,23 +234,23 @@ export default function TaskBreakdownScreen({
                       backgroundColor: BADGE_COLORS[index % BADGE_COLORS.length],
                     }}
                   >
-                    <Text className="font-strong text-[12px] text-ink">
+                    <AppText className="font-strong text-[12px] text-ink">
                       {index + 1}
-                    </Text>
+                    </AppText>
                   </View>
 
                   <View className="flex-1">
-                    <Text
+                    <AppText
                       className="font-strong text-[14px] text-ink"
                       style={{
                         textDecorationLine: step.completed ? "line-through" : "none",
                       }}
                     >
                       {step.title}
-                    </Text>
-                    <Text className="mt-1 font-body text-[11px] text-mist">
+                    </AppText>
+                    <AppText className="mt-1 font-body text-[11px] text-mist">
                       {step.completed ? "Completed" : "Not completed"}
-                    </Text>
+                    </AppText>
                   </View>
                 </Pressable>
 
@@ -267,9 +262,9 @@ export default function TaskBreakdownScreen({
                   hitSlop={8}
                   className="px-2 py-2"
                 >
-                  <Text style={{ color: index === 0 ? "#D5DADD" : "#7C909B", fontSize: 20 }}>
+                  <AppText style={{ color: index === 0 ? "#D5DADD" : "#7C909B", fontSize: 20 }}>
                     ↑
-                  </Text>
+                  </AppText>
                 </Pressable>
 
                 <Pressable
@@ -279,7 +274,7 @@ export default function TaskBreakdownScreen({
                   hitSlop={8}
                   className="px-1 py-2"
                 >
-                  <Text style={{ color: "#9C3D48", fontSize: 19 }}>×</Text>
+                  <AppText style={{ color: "#9C3D48", fontSize: 19 }}>×</AppText>
                 </Pressable>
               </View>
             ))}
@@ -295,7 +290,7 @@ export default function TaskBreakdownScreen({
               className="h-6 w-6 items-center justify-center rounded-full"
               style={{ backgroundColor: "#D9EEDB" }}
             >
-              <Text style={{ color: "#243B4A" }}>+</Text>
+              <AppText style={{ color: "#243B4A" }}>+</AppText>
             </View>
             <TextInput
               accessibilityLabel="New step"
@@ -331,9 +326,9 @@ export default function TaskBreakdownScreen({
               className="h-6 w-6 items-center justify-center rounded-full"
               style={{ backgroundColor: "#D9EEDB" }}
             >
-              <Text style={{ color: "#243B4A", fontSize: 17 }}>+</Text>
+              <AppText style={{ color: "#243B4A", fontSize: 17 }}>+</AppText>
             </View>
-            <Text className="font-strong text-[14px] text-ink">Add Step</Text>
+            <AppText className="font-strong text-[14px] text-ink">Add Step</AppText>
           </Pressable>
         )}
 
@@ -341,15 +336,15 @@ export default function TaskBreakdownScreen({
           className="mt-6 rounded-[14px] px-4 py-4"
           style={{ backgroundColor: "#FFF0B8" }}
         >
-          <Text className="mb-2 font-strong text-[13px] text-ink">
+          <AppText className="mb-2 font-strong text-[13px] text-ink">
             Keep steps short and specific
-          </Text>
-          <Text className="mb-1 font-body text-[12px] text-ink">
+          </AppText>
+          <AppText className="mb-1 font-body text-[12px] text-ink">
             Clear steps are easier to start and finish.
-          </Text>
-          <Text className="font-body text-[12px] text-ink">
+          </AppText>
+          <AppText className="font-body text-[12px] text-ink">
             Move steps up to change their order.
-          </Text>
+          </AppText>
         </View>
 
         <FormError message={error} />
@@ -362,9 +357,9 @@ export default function TaskBreakdownScreen({
           className="mb-5 mt-5 h-[51px] items-center justify-center rounded-[14px]"
           style={{ backgroundColor: saving ? "#B8C7BE" : "#47745D" }}
         >
-          <Text className="font-strong text-[16px] text-white">
+          <AppText className="font-strong text-[16px] text-white">
             {saving ? "Saving Steps..." : "Save Steps"}
-          </Text>
+          </AppText>
         </Pressable>
       </ScrollView>
     </Screen>

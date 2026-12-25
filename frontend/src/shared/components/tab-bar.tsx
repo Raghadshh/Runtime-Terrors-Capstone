@@ -1,9 +1,10 @@
 /**
  * Bottom navigation for the five dashboard tabs, and the active tab uses sprout green.
  */
-import { Pressable, Text, View } from "react-native";
-import { useAppTheme } from "../../features/themes/ThemeProvider";
+import { Pressable, View } from "react-native";
 import { useRouter } from "expo-router";
+import { useAppTheme } from "../../features/themes/ThemeProvider";
+import { AppText } from "./app-text";
 
 import { HomeIcon, ProgressIcon, ProfileIcon, RoutinesIcon, TasksIcon } from "@/components/icons";
 
@@ -43,7 +44,7 @@ export function RemindTabBar({ state, navigation }: TabBarProps) {
             className="flex-1 items-center gap-1 py-1"
           >
             <tab.Icon color={color} />
-            <Text className={`text-[11px] ${active ? "font-strong text-sprout" : "font-body text-ink"}`}>{tab.label}</Text>
+            <AppText className={`text-[11px] ${active ? "font-strong text-sprout" : "font-body text-ink"}`}>{tab.label}</AppText>
           </Pressable>
         );
       })}

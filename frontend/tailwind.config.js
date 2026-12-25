@@ -6,11 +6,11 @@ module.exports = {
     extend: {
       colors: {
         cream: "rgb(var(--theme-cream, 255 249 240) / <alpha-value>)",
-        ink: "#294A60",
+        ink: "rgb(var(--color-ink, 41 74 96) / <alpha-value>)",
         leaf: "rgb(var(--theme-leaf, 101 168 120) / <alpha-value>)",
         forest: "rgb(var(--theme-forest, 23 63 48) / <alpha-value>)",
         sage: "rgb(var(--theme-sage, 169 197 169) / <alpha-value>)",
-        muted: "#536B73",
+        muted: "rgb(var(--color-muted, 83 107 115) / <alpha-value>)",
         mist: "#557186",
         placeholder: "#718897",
         sprout: "rgb(var(--theme-sprout, 44 122 75) / <alpha-value>)",
@@ -26,4 +26,3 @@ module.exports = {
   },
   plugins: [],
 };
-

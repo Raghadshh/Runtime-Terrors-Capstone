@@ -1,6 +1,7 @@
+import { AppText } from '@/components/app-text';
 import { useEffect, type ReactNode } from 'react';
 import { Redirect } from 'expo-router';
-import { ActivityIndicator, Text, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 import { useMine } from '@/lib/dashboard';
 import { useTasks } from '../tasks/TasksContext';
 import { useRoutines } from '../routines/RoutinesContext';
@@ -21,7 +22,7 @@ export function ParentAccessGuard({ children, routeName, params }: { children: R
   useEffect(() => {
     if (ready && locked && childId && validChild && child?.id !== childId) chooseChild(childId);
   }, [ready, locked, childId, validChild, child?.id]);
-  function waiting() { return <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: palette.background }}><ActivityIndicator /><Text>Loading…</Text></View>; }
+  function waiting() { return <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: palette.background }}><ActivityIndicator /><AppText>Loading…</AppText></View>; }
   if (!ready) return waiting();
   if (!locked) return <>{children}</>;
   if (!childId || !validChild) return <ParentUnlockScreen />;

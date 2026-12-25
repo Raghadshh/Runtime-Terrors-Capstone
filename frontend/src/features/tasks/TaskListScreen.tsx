@@ -1,10 +1,11 @@
+import { AppText } from '@/components/app-text';
 /**
  * F1 task list: today's tasks with a check-off (R9), plus every task with its repeat pattern (R5, R8).
  * Parents see the selected child's tasks; independent users see their own.
  */
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, View } from "react-native";
 
 import { CheckIcon, ClockIcon, TasksIcon } from "@/components/icons";
 import { TaskLandscape } from "./TaskLandscape";
@@ -55,10 +56,10 @@ export default function TaskListScreen() {
 
   return (
     <Screen bottomBar={<TaskNavigation />} bottomContent={<TaskLandscape />} footer={<Pressable accessibilityRole="button" onPress={() => router.push('/tasks/new')} className="h-[52px] items-center justify-center rounded-[18px] bg-leaf">
-      <Text className="font-strong text-[18px] text-white">+ Add Task</Text>
+      <AppText className="font-strong text-[18px] text-white">+ Add Task</AppText>
     </Pressable>}>
       <Header title="Tasks" />
-      <Text className="mb-3 font-body text-[13px] text-mist">{isParent ? child ? `Assigned to ${child.name}` : 'Parent account' : 'Your personal tasks'}</Text>
+      <AppText className="mb-3 font-body text-[13px] text-mist">{isParent ? child ? `Assigned to ${child.name}` : 'Parent account' : 'Your personal tasks'}</AppText>
       
       {/* Figma 11A: Parent Approval Queue Banner */}
       {isParent ? (
@@ -68,45 +69,45 @@ export default function TaskListScreen() {
           className="mb-4 rounded-[18px] p-4 items-center border border-[#E6DBB2]" 
           style={{ backgroundColor: "#FFF1B8" }}
         >
-          <Text className="font-strong text-[15px] text-ink">
+          <AppText className="font-strong text-[15px] text-ink">
             Review Approval Queue {pendingCount > 0 ? `(${pendingCount})` : ""}
-          </Text>
-          <Text className="font-body text-[12px] text-mist mt-0.5">Check pictures submitted by your children.</Text>
+          </AppText>
+          <AppText className="font-body text-[12px] text-mist mt-0.5">Check pictures submitted by your children.</AppText>
         </Pressable>
       ) : null}
 
       {isParent && !child ? <EmptyState title="Add a child first" body="Tasks for children need a child profile." action="Manage children" onAction={() => router.push('/children')} /> : null}
       <View className="mb-4 flex-row rounded-[14px] bg-white p-1">
         {(['Today', 'Upcoming', 'Completed'] as const).map(label => <Pressable key={label} accessibilityRole="tab" accessibilityState={{ selected: tab === label }} onPress={() => setTab(label)} className={`flex-1 items-center rounded-[12px] py-3 ${tab === label ? 'bg-leaf' : ''}`}>
-          <Text className={`text-[13px] ${tab === label ? 'font-strong text-white' : 'font-body text-ink'}`}>{label}</Text>
+          <AppText className={`text-[13px] ${tab === label ? 'font-strong text-white' : 'font-body text-ink'}`}>{label}</AppText>
         </Pressable>)}
       </View>
-      <Pressable accessibilityRole="button" onPress={() => setTab("All")} className="mb-3 self-end"><Text className="font-body text-[13px] text-sprout">{tab === "All" ? "All saved tasks" : "Manage all tasks"}</Text></Pressable>
+      <Pressable accessibilityRole="button" onPress={() => setTab("All")} className="mb-3 self-end"><AppText className="font-body text-[13px] text-sprout">{tab === "All" ? "All saved tasks" : "Manage all tasks"}</AppText></Pressable>
       <FormError message={error ?? saveError} />
-      {loading && tasks.length === 0 ? <Text className="font-body text-[14px] text-mist">Loading tasks…</Text> : null}
-      {tab === 'Completed' ? <Text className="mb-3 font-body text-[13px] text-mist">Tasks completed today</Text> : null}
-      {visible.length === 0 ? <Card><Text className="font-body text-[14px] text-mist">{tab === 'Today' ? 'Nothing planned for today. Check Upcoming for future tasks.' : tab === 'Upcoming' ? 'No upcoming tasks.' : 'No tasks completed today yet.'}</Text></Card> : null}
+      {loading && tasks.length === 0 ? <AppText className="font-body text-[14px] text-mist">Loading tasks…</AppText> : null}
+      {tab === 'Completed' ? <AppText className="mb-3 font-body text-[13px] text-mist">Tasks completed today</AppText> : null}
+      {visible.length === 0 ? <Card><AppText className="font-body text-[14px] text-mist">{tab === 'Today' ? 'Nothing planned for today. Check Upcoming for future tasks.' : tab === 'Upcoming' ? 'No upcoming tasks.' : 'No tasks completed today yet.'}</AppText></Card> : null}
       {groups.map(group => {
         const items = visible.filter(task => { const hour = Number(task.time.slice(0, 2)); return hour >= group.start && hour < group.end; }).sort((a, b) => a.time.localeCompare(b.time));
         if (!items.length) return null;
         return <View key={group.label}>
-          <View className="mb-2 mt-3 flex-row items-center gap-2"><View style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: group.color }} /><Text className="font-strong text-[17px] text-ink">{group.label}</Text></View>
+          <View className="mb-2 mt-3 flex-row items-center gap-2"><View style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: group.color }} /><AppText className="font-strong text-[17px] text-ink">{group.label}</AppText></View>
           {items.map(task => <Card key={task.id} className="mb-3 flex-row items-center gap-3">
             <View className="h-12 w-12 items-center justify-center rounded-[14px]" style={{ backgroundColor: group.color }}><TasksIcon size={27} /></View>
             <Pressable accessibilityRole="button" onPress={() => router.push(`/tasks/${task.id}`)} className="flex-1">
-              <Text className={`font-strong text-[16px] text-ink ${task.completed ? 'line-through' : ''}`}>{task.title}</Text>
+              <AppText className={`font-strong text-[16px] text-ink ${task.completed ? 'line-through' : ''}`}>{task.title}</AppText>
               
               {/* Approval status indicator strictly restricted to tasks with uploaded review photos */}
               {task.requiresPhoto && task.completionPhotoUrl && task.approvalStatus && task.approvalStatus !== "none" ? (
                 <View className="mt-1 self-start rounded-full px-2 py-0.5 bg-[#FFF1B8]">
-                  <Text className="font-strong text-[10px] text-ink uppercase">
+                  <AppText className="font-strong text-[10px] text-ink uppercase">
                     {task.approvalStatus === "pending" ? "Waiting for review" : task.approvalStatus === "approved" ? "Approved" : "Needs changes"}
-                  </Text>
+                  </AppText>
                 </View>
               ) : null}
 
-              <View className="mt-1 flex-row items-center gap-1"><ClockIcon size={13} /><Text className="font-body text-[12px] text-ink">{formatClock(task.time)} · {task.durationMinutes} min</Text></View>
-              <Text className="mt-1 font-body text-[11px] text-mist">{(tab === 'Upcoming' || tab === 'All') ? formatLongDate(nextOccurrence(task, today) ?? task.date) : repeatSummary(task.repeatKind, task.repeatDays)}</Text>
+              <View className="mt-1 flex-row items-center gap-1"><ClockIcon size={13} /><AppText className="font-body text-[12px] text-ink">{formatClock(task.time)} · {task.durationMinutes} min</AppText></View>
+              <AppText className="mt-1 font-body text-[11px] text-mist">{(tab === 'Upcoming' || tab === 'All') ? formatLongDate(nextOccurrence(task, today) ?? task.date) : repeatSummary(task.repeatKind, task.repeatDays)}</AppText>
             </Pressable>
             {tab === 'Upcoming' || tab === 'All' ? <Pressable accessibilityRole="button" accessibilityLabel={`Open ${task.title}`} onPress={() => router.push(`/tasks/${task.id}`)} className="h-8 w-8 rounded-full border border-sage" /> : <>
               {!task.completed ? <TaskPlayButton task={task} onOpen={() => router.push(`/tasks/${task.id}`)} /> : null}

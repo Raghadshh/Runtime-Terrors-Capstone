@@ -1,9 +1,10 @@
+import { AppText } from '@/components/app-text';
 /**
  * Home route bridge and bottom navigation handler
  */
 import { useEffect } from 'react';
 import { router } from 'expo-router';
-import { Alert, Text } from 'react-native';
+import { Alert } from 'react-native';
 import HomeScreen from '../src/features/child-dashboard/home';
 import { useAccounts } from '../src/features/accounts/AccountsContext';
 import { RemindTabBar } from '../src/shared/components/tab-bar';
@@ -18,7 +19,7 @@ export default function Home() {
     else if (!role) router.replace('/account-type');
     else if (!fullName) router.replace(role === 'parent' ? '/parent-profile' : '/independent-profile');
   }, [loading, userId, role, fullName]);
-  if (loading || !userId || !role || !fullName) return <Text>Loading…</Text>;
+  if (loading || !userId || !role || !fullName) return <AppText>Loading…</AppText>;
 
   function navigate(name: string) {
     if (name === 'profile') router.push('/profile');

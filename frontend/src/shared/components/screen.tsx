@@ -2,9 +2,10 @@
  * Page chrome, Screen applies the selected theme and an optional footer, Brand, ChoiceCard, FormError, and EmptyState lives here.
  */
 import type { ReactNode } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { AppText } from "@/components/app-text";
 import { Button } from "@/components/button";
 import { useRemind } from "@/lib/dashboard";
 import { useAppTheme } from "../../features/themes/ThemeProvider";
@@ -19,7 +20,14 @@ interface ScreenProps {
   contentPadding?: number;
 }
 
-export function Screen({ children, footer, bottomContent, bottomBar, scroll = true, contentPadding = 28 }: ScreenProps) {
+export function Screen({
+  children,
+  footer,
+  bottomContent,
+  bottomBar,
+  scroll = true,
+  contentPadding = 28,
+}: ScreenProps) {
   const { syncNote } = useRemind();
   const { palette } = useAppTheme();
   const body = scroll ? (
@@ -29,17 +37,21 @@ export function Screen({ children, footer, bottomContent, bottomBar, scroll = tr
       contentContainerStyle={{ paddingHorizontal: contentPadding }}
       keyboardShouldPersistTaps="handled"
     >
-      {syncNote ? <Text className="mb-3 font-body text-[13px] text-mist">{syncNote}</Text> : null}
+      {syncNote ? <AppText className="mb-3 font-body text-[13px] text-mist">{syncNote}</AppText> : null}
       {children}
     </ScrollView>
   ) : (
     <View className="flex-1" style={{ paddingHorizontal: contentPadding }}>
-      {syncNote ? <Text className="mb-3 font-body text-[13px] text-mist">{syncNote}</Text> : null}
+      {syncNote ? <AppText className="mb-3 font-body text-[13px] text-mist">{syncNote}</AppText> : null}
       {children}
     </View>
   );
   return (
-    <SafeAreaView edges={bottomBar ? ["top", "left", "right"] : ["top", "left", "right", "bottom"]} className="flex-1" style={{ backgroundColor: palette.background }}>
+    <SafeAreaView
+      edges={bottomBar ? ["top", "left", "right"] : ["top", "left", "right", "bottom"]}
+      className="flex-1"
+      style={{ backgroundColor: palette.background }}
+    >
       {body}
       {bottomContent}
       {footer ? <View className={`gap-3 px-7 ${bottomBar ? "pb-3" : "pb-6"}`}>{footer}</View> : null}
@@ -55,10 +67,10 @@ interface BrandProps {
 export function Brand({ subtitle }: BrandProps) {
   return (
     <View className="mb-8 mt-8 items-center gap-2.5">
-      <Text className="font-display text-[42px] text-ink">
-        Remind<Text className="text-leaf">ME</Text>
-      </Text>
-      <Text className="text-center font-soft text-[17px] text-ink">{subtitle}</Text>
+      <AppText className="font-display text-[42px] text-ink">
+        Remind<AppText className="text-leaf">ME</AppText>
+      </AppText>
+      <AppText className="text-center font-soft text-[17px] text-ink">{subtitle}</AppText>
     </View>
   );
 }
@@ -73,8 +85,8 @@ interface ChoiceCardProps {
 export function ChoiceCard({ title, body, selected = false, onPress }: ChoiceCardProps) {
   return (
     <ButtonShell selected={selected} onPress={onPress}>
-      <Text className="font-brand text-[13px] leading-[18px] text-muted">{title}</Text>
-      <Text className="font-soft text-[17px] leading-[23px] text-ink">{body}</Text>
+      <AppText className="font-brand text-[13px] leading-[18px] text-muted">{title}</AppText>
+      <AppText className="font-soft text-[17px] leading-[23px] text-ink">{body}</AppText>
     </ButtonShell>
   );
 }
@@ -100,21 +112,31 @@ function ButtonShell({
 }
 
 export function Footnote({ children }: { children: string }) {
-  return <Text className="text-center font-soft text-[14px] text-ink">{children}</Text>;
+  return <AppText className="text-center font-soft text-[14px] text-ink">{children}</AppText>;
 }
 
 export function FormError({ message }: { message: string | null }) {
   if (!message) {
     return null;
   }
-  return <Text className="text-center font-body text-[14px] text-[#9C4A4A]">{message}</Text>;
+  return <AppText className="text-center font-body text-[14px] text-[#9C4A4A]">{message}</AppText>;
 }
 
-export function EmptyState({ title, body, action, onAction }: { title: string; body: string; action?: string; onAction?: () => void }) {
+export function EmptyState({
+  title,
+  body,
+  action,
+  onAction,
+}: {
+  title: string;
+  body: string;
+  action?: string;
+  onAction?: () => void;
+}) {
   return (
     <View className="items-center gap-3 rounded-[20px] bg-white px-5 py-8">
-      <Text className="text-center font-strong text-[17px] text-ink">{title}</Text>
-      <Text className="text-center font-body text-[14px] text-mist">{body}</Text>
+      <AppText className="text-center font-strong text-[17px] text-ink">{title}</AppText>
+      <AppText className="text-center font-body text-[14px] text-mist">{body}</AppText>
       {action && onAction ? <Button label={action} onPress={onAction} /> : null}
     </View>
   );
